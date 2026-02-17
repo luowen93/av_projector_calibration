@@ -384,6 +384,81 @@ end % cycles
 delete(fig_x);
 delete(fig_y);
 
+%% ===== 2D LOESS refinement of lookup tables =====
+
+% Determine 2D span from smooth_opts (0 or absent = skip 2D refinement):
+if nargin >= 10 && ~isempty(smooth_opts) && isfield(smooth_opts, 'loess2d_span')
+    loess2d_span = smooth_opts.loess2d_span;
+else
+    loess2d_span = 0.10;  % default
+end
+
+if loess2d_span > 0
+
+    fprintf('\nStarting 2D LOESS refinement of lookup tables (span = %.2f)...\n', loess2d_span);
+
+    % Recompute residuals with the final 1D-based lookup tables:
+    Hsteer_2d = Hangles_ls - interp2(meshgrid_x, meshgrid_y, ...
+                        lookup_x, Hangles_ls, Vangles_ls, 'linear');
+    Vsteer_2d = Vangles_ls - interp2(meshgrid_x, meshgrid_y, ...
+                        lookup_y, Hangles_ls, Vangles_ls, 'linear');
+
+    % Re-calibrate and project to get final computed DACs:
+    [params_2d, R_2d, T_2d, ~] = functional.calibrate_joint(...
+        init_modelparams_vec, cal_type, {[Hsteer_2d Vsteer_2d]}, {xyz_t});
+
+    rot_matrix = R_2d{1};
+    offset_vector = T_2d{1};
+    xyz_p_2d = (offset_vector + rot_matrix * xyz_t')';
+
+    dacs_2d_struct = points2dacs_new(params_2d, xyz_p_2d);
+    if dacs_2d_struct.status ~= 0
+       return_struct.OKflag = 0;
+       return_struct.error_str = dacs_2d_struct.error_str;
+       fprintf('2D refinement projection failed: %s\n', return_struct.error_str);
+       return
+    end
+
+    Hcomp_2d = dacs_2d_struct.dacs(:,1);
+    Vcomp_2d = dacs_2d_struct.dacs(:,2);
+
+    % Residuals in DACs at scattered target locations:
+    DH_residual_dacs = Hsteer_2d - Hcomp_2d;
+    DV_residual_dacs = Vsteer_2d - Vcomp_2d;
+
+    % Convert target steer angles and residuals to mech. degrees for fitting:
+    Hsteer_2d_mech = Hsteer_2d * 15/32767;
+    Vsteer_2d_mech = Vsteer_2d * 15/32767;
+    DH_residual_mech = DH_residual_dacs * 15/32767;
+    DV_residual_mech = DV_residual_dacs * 15/32767;
+
+    % Fit 2D LOESS surfaces on the 101x101 grid (in mech. degrees):
+    surface_dH_mech = functional.loess_2d_fit(Hsteer_2d_mech, Vsteer_2d_mech, ...
+                         DH_residual_mech, Hangle_mechdegrees, ...
+                         Vangle_mechdegrees, loess2d_span);
+
+    surface_dV_mech = functional.loess_2d_fit(Hsteer_2d_mech, Vsteer_2d_mech, ...
+                         DV_residual_mech, Hangle_mechdegrees, ...
+                         Vangle_mechdegrees, loess2d_span);
+
+    % Convert back to DACs and add to lookup tables:
+    lookup_x = lookup_x + surface_dH_mech * 32767/15;
+    lookup_y = lookup_y + surface_dV_mech * 32767/15;
+
+    % Update final calibration variables:
+    params_final = params_2d;
+    T = [rot_matrix; offset_vector'];
+
+    fprintf('2D LOESS refinement complete.\n');
+
+else
+    fprintf('\n2D LOESS refinement skipped (span = 0).\n');
+end
+
+fprintf('2D LOESS refinement complete (span = %.2f).\n', loess2d_span);
+
+%% =========================================================
+
 % Composing return struct from the last iteration results:
 
 return_struct.lookup_x = lookup_x;

@@ -34,29 +34,50 @@ fprintf('Data loaded: %d center, %d left, %d right targets.\n\n', ...
 %% Define experiments
 configs = struct([]);
 
-configs(1).name = 'L7-arkdir: lin 0.30->0.15';
+% 2D LOESS span sweep — all use Q7-arkslope (quad 0.30->0.15, 7 params)
+% Only the post-loop 2D LOESS span varies.
+
+configs(1).name = '2D span=0.05';
 configs(1).span_phase1 = 0.30;
 configs(1).span_phase2 = 0.15;
-configs(1).method = 'linear';
-configs(1).var_count = 3;
+configs(1).method = 'quadratic';
+configs(1).var_count = 7;
+configs(1).loess2d_span = 0.05;
 
-configs(2).name = 'L7-arkslope: lin 0.30->0.15';
+configs(2).name = '2D span=0.10';
 configs(2).span_phase1 = 0.30;
 configs(2).span_phase2 = 0.15;
-configs(2).method = 'linear';
+configs(2).method = 'quadratic';
 configs(2).var_count = 7;
+configs(2).loess2d_span = 0.10;
 
-configs(3).name = 'Q7-arkdir: quad 0.30->0.15';
+configs(3).name = '2D span=0.20';
 configs(3).span_phase1 = 0.30;
 configs(3).span_phase2 = 0.15;
 configs(3).method = 'quadratic';
-configs(3).var_count = 3;
+configs(3).var_count = 7;
+configs(3).loess2d_span = 0.20;
 
-configs(4).name = 'Q7-arkslope: quad 0.30->0.15';
+configs(4).name = '2D span=0.30';
 configs(4).span_phase1 = 0.30;
 configs(4).span_phase2 = 0.15;
 configs(4).method = 'quadratic';
 configs(4).var_count = 7;
+configs(4).loess2d_span = 0.30;
+
+configs(5).name = '2D span=0.50';
+configs(5).span_phase1 = 0.30;
+configs(5).span_phase2 = 0.15;
+configs(5).method = 'quadratic';
+configs(5).var_count = 7;
+configs(5).loess2d_span = 0.50;
+
+configs(6).name = 'No 2D (1D only)';
+configs(6).span_phase1 = 0.30;
+configs(6).span_phase2 = 0.15;
+configs(6).method = 'quadratic';
+configs(6).var_count = 7;
+configs(6).loess2d_span = 0;
 
 num_configs = length(configs);
 num_cycles = 20;
@@ -79,6 +100,7 @@ for c = 1:num_configs
     smooth_opts.span_phase2 = cfg.span_phase2;
     smooth_opts.phase2_start = phase2_start;
     smooth_opts.method = cfg.method;
+    smooth_opts.loess2d_span = cfg.loess2d_span;
 
     lookup_x_init = zeros(size(meshgrid_x));
     lookup_y_init = zeros(size(meshgrid_y));
