@@ -17,7 +17,7 @@ left_file   = fullfile(data_dir, 'left_scannedFounddacs.txt');
 right_file  = fullfile(data_dir, 'right_scannedFounddacs.txt');
 params_file = fullfile(data_dir, 'modelparameters_solved.txt');
 
-num_cycles    = 15;
+num_cycles    = 20;
 process_number = 1;
 cal_type      = 'arkdirslope';  % 5-variable solve
 var_count     = 5;
@@ -198,7 +198,7 @@ fprintf(fid, '|---|---|\n');
 fprintf(fid, '| Calibration type | %s |\n', cal_type);
 fprintf(fid, '| Variable count | %d |\n', var_count);
 fprintf(fid, '| Linearization cycles | %d |\n', num_cycles);
-fprintf(fid, '| Smoothing method | LOESS (quadratic, span=0.1) |\n');
+fprintf(fid, '| Smoothing method | LOESS (quadratic, span=0.30 cycles 1-15, 0.15 cycles 16+) |\n');
 fprintf(fid, '| Projector type | Short Throw (e=%.2f in) |\n\n', e);
 
 fprintf(fid, '## Solved Model Parameters\n\n');

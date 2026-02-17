@@ -75,7 +75,9 @@ fig_y = figure('NumberTitle', 'off', 'Name', 'V Fit' , 'MenuBar', 'none', 'Units
 % LINEARIZATION CONSTANTS:
 
 % Local regression smoothing parameters:
-smooth_span   = 0.1;          % smoothing span (fraction of data, 10%)
+smooth_span_coarse = 0.30;    % span for initial cycles (30%)
+smooth_span_fine   = 0.15;    % span for refinement cycles (15%)
+smooth_refine_cycle = 16;     % cycle at which to switch to fine span
 smooth_method = 'quadratic';  % 'linear' (lowess) or 'quadratic' (loess)
 
 % Bracket margins for the whole angular arrays span to assure generation of satisfactory fits:
@@ -255,6 +257,12 @@ for cycle = 1 : num_cycles
    %***********************************************************************
 
    % Local regression fits (in mechanical degrees):
+
+   if cycle < smooth_refine_cycle
+       smooth_span = smooth_span_coarse;
+   else
+       smooth_span = smooth_span_fine;
+   end
 
    fit_dH = functional.local_smooth_fit(HdH_arr(:,1), HdH_arr(:,2), ...
                                          Hangle_mechdegrees, smooth_span, smooth_method);
