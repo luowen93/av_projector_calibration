@@ -74,51 +74,18 @@ fig_y = figure('NumberTitle', 'off', 'Name', 'V Fit' , 'MenuBar', 'none', 'Units
 
 % LINEARIZATION CONSTANTS:
 
-Polyfit_order = 9; % (High order polynomial fit used)
+% Local regression smoothing parameters:
+smooth_span_coarse = 0.30;    % span for initial cycles (30%)
+smooth_span_fine   = 0.15;    % span for refinement cycles (15%)
+smooth_refine_cycle = 16;     % cycle at which to switch to fine span
+smooth_method = 'quadratic';  % 'linear' (lowess) or 'quadratic' (loess)
 
-% Buttpoints - points separating fit regions used in the composed fit:
-
-% Lower - low order polynomial fit for the galvo scan angles  from -15 mech. degrees to the buttpoint_lower
-% High order polynomial fit for the galvo scan angles  from the buttpoint_lower to the buttpoint_upper
-% Upper - low order polynomial fit for the galvo scan angles  from the buttpoint_upper to +15 mech. degrees
-
-buttpoint_lower  = -11.0; % (Mech. Degrees) % -12.5
-buttpoint_upper  = 11.0; % (Mech. Degrees)  %  12.5
-
-% Linear fit edges - points separating lower and upper subarrays used to compute low order fits:
-
-% Subarray used to compute the lower-low order fit is defined over the galvo scan angles from -15 mech. degrees 
-% to the low_fit_edge_lower;
-
-% Subarray used to compute the upper-low order fit is defined over the galvo scan angles from the low_fit_edge_upper
-% to +15 mech. degrees
-
-low_fit_edge_lower = -9.0; % (Mech. Degrees)  % -10
-low_fit_edge_upper = 9.0; % (Mech. Degrees)   %  10
-
-% Regions to compute the upper and lower low order fits fits are actually wider than the regions they are used for in 
-%  the final composed fit !
-% High order polynomial fit is computed over the whole array from -15 degs to +15 degs but it is used in the 
-%  final composed fit only for angles from the buttpoint_lower to the buttpoint_upper ! 
-
-% low order polynomial fit for the lower and upper ends:
-
-low_order_ends = 2;
-
-% Bracket margins for the whole angular arrays span to assure generation of satisfactory fits: 
+% Bracket margins for the whole angular arrays span to assure generation of satisfactory fits:
 
 H_min_margin = -12.5; % (mech. degrees)  -13.5
 H_max_margin = +12.5; % (mech. degrees)   +13.5
 V_min_margin = -12.5; % (mech. degrees)   -13.5
 V_max_margin = +12.5; % (mech. degrees)   +13.5
-
-% cycle number after which we use low order fit for the whole array:
-
-cycle_threshold = 4;
-
-% low order of that fit:
-
-low_order_whole = 4;
 
 %@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 
@@ -289,128 +256,19 @@ for cycle = 1 : num_cycles
 
    %***********************************************************************
 
-   % Composing Lower and upper subarrays for low order fit computations:
+   % Local regression fits (in mechanical degrees):
 
-   HdH_arr_lower = [];
-   Hindex_lower = 1;
+   if cycle < smooth_refine_cycle
+       smooth_span = smooth_span_coarse;
+   else
+       smooth_span = smooth_span_fine;
+   end
 
-   HdH_arr_upper = [];
-   Hindex_upper = 1;
+   fit_dH = functional.local_smooth_fit(HdH_arr(:,1), HdH_arr(:,2), ...
+                                         Hangle_mechdegrees, smooth_span, smooth_method);
 
-   VdV_arr_lower = [];
-   Vindex_lower = 1;
-
-   VdV_arr_upper = [];
-   Vindex_upper = 1;
-
-   for i = 1 : num_targets
-     if HdH_arr(i,1) < low_fit_edge_lower
-        HdH_arr_lower(Hindex_lower,1) = HdH_arr(i,1); %#ok<AGROW>
-        HdH_arr_lower(Hindex_lower,2) = HdH_arr(i,2); %#ok<AGROW>
-        Hindex_lower = Hindex_lower + 1;
-     elseif HdH_arr(i,1) > low_fit_edge_upper
-        HdH_arr_upper(Hindex_upper,1) = HdH_arr(i,1); %#ok<AGROW>
-        HdH_arr_upper(Hindex_upper,2) = HdH_arr(i,2); %#ok<AGROW>
-        Hindex_upper = Hindex_upper + 1;
-     end  % (if)
-   end      % (for i)
-
-
-   for q = 1 : num_targets
-      if VdV_arr(q,1) < low_fit_edge_lower
-        VdV_arr_lower(Vindex_lower,1) = VdV_arr(q,1); %#ok<AGROW>
-        VdV_arr_lower(Vindex_lower,2) = VdV_arr(q,2); %#ok<AGROW>
-        Vindex_lower = Vindex_lower + 1;
-      elseif VdV_arr(q,1) > low_fit_edge_upper
-        VdV_arr_upper(Vindex_upper,1) = VdV_arr(q,1); %#ok<AGROW>
-        VdV_arr_upper(Vindex_upper,2) = VdV_arr(q,2); %#ok<AGROW>
-        Vindex_upper = Vindex_upper + 1;
-      end  % (if)
-   end      % (for)
-
-   %********************************************************************
-
-   % Polynomial fits (in mechanical degrees):
-
-   %*******************************************************************
-
-   % High order fit for the whole array of H:
-
-   warning off 
-   p_whole_H = polyfit(HdH_arr(:,1),HdH_arr(:,2),Polyfit_order);
-   warning on 
-
-   % Low order fit for the whole array of H:
-
-   second_p_whole_H = polyfit(HdH_arr(:,1),HdH_arr(:,2), low_order_whole);
-
-   % Low order fits for the lower and upper array regions of H:
-
-   p_upper_H = polyfit(HdH_arr_upper(:,1),HdH_arr_upper(:,2), low_order_ends);
-
-   p_lower_H = polyfit(HdH_arr_lower(:,1),HdH_arr_lower(:,2), low_order_ends);
-
-   %^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-   % High order fit for the whole array of V:
-
-   warning off 
-   p_whole_V = polyfit(VdV_arr(:,1),VdV_arr(:,2), Polyfit_order);
-   warning on 
-
-   % Low order fit for the whole array of V:
-
-   second_p_whole_V = polyfit(VdV_arr(:,1),VdV_arr(:,2), low_order_whole);
-
-   % Low order fits for the lower and upper array regions of V:
-
-   p_upper_V = polyfit(VdV_arr_upper(:,1),VdV_arr_upper(:,2), low_order_ends);
-
-   p_lower_V = polyfit(VdV_arr_lower(:,1),VdV_arr_lower(:,2), low_order_ends);
- 
-   % ***********************************************************************
-   % Composing polynomial fits and fitting vectors fit_dH  and fit_dV:
-   % *********************************************************************
- 
-   fit_dH = zeros(1, Hnum_angles);
-
-   for ii = 1 : Hnum_angles
-
-     if cycle <= cycle_threshold   
-    
-        if Hangle_mechdegrees(ii) <= buttpoint_lower
-           fit_dH(ii) = polyval(p_lower_H, Hangle_mechdegrees(ii));
-        elseif (Hangle_mechdegrees(ii) > buttpoint_lower) && (Hangle_mechdegrees(ii) <= buttpoint_upper)
-           fit_dH(ii) = polyval(p_whole_H, Hangle_mechdegrees(ii));
-        else
-           fit_dH(ii) = polyval(p_upper_H, Hangle_mechdegrees(ii));
-        end  
-     else % (if cycle > cycle_threshold)
-        fit_dH(ii) = polyval(second_p_whole_H, Hangle_mechdegrees(ii)); 
-     end
-
-   end  % (for ii)  
-
-   fit_dV = zeros(1, Vnum_angles);
-
-   for kk = 1 : Vnum_angles
- 
-     if cycle <= cycle_threshold   
-    
-        if Vangle_mechdegrees(kk) <= buttpoint_lower
-          fit_dV(kk) = polyval(p_lower_V, Vangle_mechdegrees(kk));
-        elseif (Vangle_mechdegrees(kk) > buttpoint_lower) && (Vangle_mechdegrees(kk) <= buttpoint_upper)
-          fit_dV(kk) = polyval(p_whole_V, Vangle_mechdegrees(kk));
-        else
-          fit_dV(kk) = polyval(p_upper_V, Vangle_mechdegrees(kk));
-       end
-  
-     else % (if cycle > cycle_threshold)
-       fit_dV(kk) = polyval(second_p_whole_V, Vangle_mechdegrees(kk)); 
-   
-     end
-  
-   end % (for kk)
+   fit_dV = functional.local_smooth_fit(VdV_arr(:,1), VdV_arr(:,2), ...
+                                         Vangle_mechdegrees, smooth_span, smooth_method);
 
    %$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
    % PLOTTING
@@ -501,11 +359,11 @@ for cycle = 1 : num_cycles
 %   To make pause at the end of the first 2 cycles  and the last cycle and to be able to take a
 %   snapshot of the screen as needed:
 
-   if (cycle == 1) || (cycle == 2) || (cycle == num_cycles)
-       
+   if ~batchStartupOptionUsed && ((cycle == 1) || (cycle == 2) || (cycle == num_cycles))
+
        msgbox('Hit any key TWICE to continue');
        pause;
-       
+
    end
 
    %##########################################################################
@@ -544,8 +402,7 @@ end % function
 
 function newdacs_struct  = points2dacs_new(params,points)
    
-   % [dacs, flag_struct] = functional.solve_projection(params, points, 3, false); % Calculate the dacs (output is floating), the second argument specifies iterations
-   [dacs, flag_struct] = functional_solve_projection_mex(params, points, 3, false);
+   [dacs, flag_struct] = functional.solve_projection(params, points, 3, false);
 
    newdacs_struct.dacs = dacs;
    newdacs_struct.status = flag_struct.value; % 0 -success, 1 - failure

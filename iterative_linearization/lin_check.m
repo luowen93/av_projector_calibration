@@ -276,7 +276,7 @@ use_nominals_flag = 1;
 %@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 
 % Number of Linearization Cycles:
-num_cycles = 15;
+num_cycles = 20;
 
 process_number = 1;
 

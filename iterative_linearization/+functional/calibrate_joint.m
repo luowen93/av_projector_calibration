@@ -280,7 +280,7 @@ for i = 1:n_sets
     xi_ags = (R_temp{i} * world_pts{i}' + T_temp{i})';
    
     % Compute model DACs with current parameters
-    [dacs_i, ~] = functional_solve_projection_mex(params_temp, xi_ags, 4, false);
+    [dacs_i, ~] = functional.solve_projection(params_temp, xi_ags, 4, false);
 
      if i == 1
         idx1_start(1) = 1;

@@ -16,12 +16,14 @@ span schedule for stability and accuracy.
   - Cycles 16-20: quadratic LOESS, span = 0.15 (fine refinement)
 - `+functional/calibrate_joint.m` - Switched `functional_solve_projection_mex` to
   `functional.solve_projection` (pure MATLAB fallback; revert if MEX is available)
+- `lin_check.m` - Updated `num_cycles` from 15 to 20
 
 **New files:**
 - `+functional/local_smooth_fit.m` - Wrapper around `smooth()` for 1D LOWESS/LOESS
   with support for arbitrary evaluation grids and duplicate x-value handling
 
-**Callers should now pass `num_cycles = 20`** (was 15) to get the full 2-phase benefit.
+**All callers of `iter_lin` should now pass `num_cycles = 20`** (was 15) to get the
+full 2-phase benefit.
 
 **New dependency:** Curve Fitting Toolbox (for `smooth()`)
 

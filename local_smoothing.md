@@ -150,6 +150,18 @@ Line 283: Changed from MEX to pure MATLAB (can be reverted when MEX DLL is avail
 [dacs_i, ~] = functional.solve_projection(params_temp, xi_ags, 4, false);
 ```
 
+### 4. `lin_check.m` (modified - 1 line)
+
+Line 279: Updated `num_cycles` from 15 to 20 to use the full 2-phase LOESS regime:
+
+```matlab
+% Old:
+num_cycles = 15;
+
+% New:
+num_cycles = 20;
+```
+
 ---
 
 ## Files Added (test/validation only - not needed for integration)
@@ -167,7 +179,8 @@ These files were used for testing and validation only:
 
 ## Integration Notes
 
-1. **Required for integration:** `iter_lin.m` (modified) and `+functional/local_smooth_fit.m` (new)
+1. **Required for integration:** `iter_lin.m` (modified), `+functional/local_smooth_fit.m` (new),
+   and `lin_check.m` (num_cycles updated to 20)
 
 2. **MEX change is separate:** The `functional_solve_projection_mex` to
    `functional.solve_projection` change in both `iter_lin.m` and `calibrate_joint.m`
