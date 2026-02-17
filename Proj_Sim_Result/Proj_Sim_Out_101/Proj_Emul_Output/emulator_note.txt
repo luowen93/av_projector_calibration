@@ -1,0 +1,1 @@
+Central Location, Delta(XGalvoAxisPhiRadians) = -0.002 rad

@@ -1,0 +1,61 @@
+This File: Sim_Data\Lin_Check_Output\LinearizationCheck_report.txt
+
+####################################################################
+
+LINEARIZATION CHECK
+
+********************************************
+
+CASE NAME = test
+
+Number of soved unknown parameters: 3
+
+Processed on: 09-Feb-2026 11:48:47
+
+Input targets angles are in dac units
+
+Projector Type used in the Ideal Model for discrepancy calculation - Long Throw
+
+*********
+Emulator Note String: none
+
+Entered Linearization Check Note: none
+
+***************************************************************
+
+Calculated Transformation:
++1.0000000000   +0.0000000189   -0.0000014148  
+-0.0000000189   +1.0000000000   -0.0000028002  
++0.0000014148   +0.0000028002   +1.0000000000  
+-7.0020773911   +0.0003132672   -119.8916867993
+
+Initial Transform :
++1.0000000000   +0.0000000000   +0.0000000000  
+-0.0000000000   +1.0000000000   +0.0000000000  
++0.0000000000   -0.0000000000   +1.0000000000  
+-7.0000000000   +0.0000000000   -120.0000000000
+
+-------------------------------------------
+Calculated variable model parameters:
+
+Idx  Parameter    Final Value      Emul Value       Deviation (Final-Emul)
+ 1   LIR Theta   -0.0049878591    -0.0050000000   +0.0000121409
+ 2   LIR Phi     +1.5757935316    +1.5757963268   -0.0000027952
+ 7   XGalvo Phi  +3.1465922953    +3.1465926536   -0.0000003583
+
+-------------------------------------------------------------------
+
+#################################################################
+
+LINEAR DISCREPANCY STATISTICS (inches):
+
+Max X discrepancy of -0.00628 inches occurred at target with label # 289
+Max Y discrepancy of -0.00019 inches occurred at target with label # 289
+Max Total discrepancy of 0.00628 inches occurred at target with label # 289
+
+RMS of X discrepancies is 0.00197 inches
+RMS of Y discrepancies is 0.00007 inches
+
+RMS of Total Discrepancies is 0.00197 inches
+
+*****************************************************************

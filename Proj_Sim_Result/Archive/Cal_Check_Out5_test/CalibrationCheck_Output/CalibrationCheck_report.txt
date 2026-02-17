@@ -1,0 +1,65 @@
+This File: Sim_Data\CalibrationCheck_Output\CalibrationCheck_report.txt
+
+####################################################################
+
+CALIBRATION CHECK
+
+********************************************
+
+CASE NAME = test
+
+Number of soved unknown parameters: 5
+
+Processed on: 28-Jan-2026 15:40:33
+
+Input targets angles are in dac units
+
+Using dacs fitting interpolation/non-linearity correction!
+
+Projector Type used in the Ideal Model for discrepancy calculation - Long Throw
+
+*********
+Emulator Note String: none
+
+Entered Calibration Check Note: none
+
+***************************************************************
+
+Calculated Transformation:
++1.0000000000   -0.0000000010   -0.0000000048  
++0.0000000010   +1.0000000000   +0.0000000115  
++0.0000000048   -0.0000000115   +1.0000000000  
++0.0000006367   -0.0000027340   -130.0000001512
+
+Initial Transform :
++1.0000000000   +0.0000000000   +0.0000000000  
+-0.0000000000   +1.0000000000   +0.0000000000  
++0.0000000000   -0.0000000000   +1.0000000000  
+-0.0000000000   +0.0000000000   -130.0000000000
+
+-------------------------------------------
+Calculated variable model parameters:
+
+Idx  Parameter    Final Value      Emul Value       Deviation (Final-Emul)
+ 1   LIR Theta   -0.0049999985    -0.0050000000   +0.0000000015
+ 2   LIR Phi     +1.5757963235    +1.5757963268   -0.0000000033
+ 4   LIR Y       +1.9999781442    +2.0000000000   -0.0000218558
+ 5   LIR Z       -2.0000811141    -2.0000000000   -0.0000811141
+ 7   XGalvo Phi  +3.1465926553    +3.1465926536   +0.0000000017
+
+-------------------------------------------------------------------
+
+#################################################################
+
+LINEAR DISCREPANCY STATISTICS (inches):
+
+Max X discrepancy of +0.00000 inches occurred at target with label # 239
+Max Y discrepancy of +0.00000 inches occurred at target with label # 211
+Max Total discrepancy of 0.00000 inches occurred at target with label # 264
+
+RMS of X discrepancies is 0.00000 inches
+RMS of Y discrepancies is 0.00000 inches
+
+RMS of Total Discrepancies is 0.00000 inches
+
+*****************************************************************

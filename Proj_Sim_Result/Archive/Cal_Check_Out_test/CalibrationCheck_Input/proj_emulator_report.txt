@@ -1,0 +1,34 @@
+This File: Sim_Data\Proj_Emul_Output\proj_emulator_report.txt
+
+####################################################################
+
+Projector Emulator 
+
+CASE NAME = test
+
+Processed on: 25-Jan-2026 18:15:52
+
+Additive Noise Flag: 0
+No noise added, output dacs are in floating format
+
+AG Transform is being calculated form the inputted extrinsic set
+
+Using the New Projection Solver
+
+Using dacs fitting interpolation/non-linearity correction!
+
+*********
+Entered Emulator Note: none
+
+***************************************************************
+
+Transform in use:
++0.8731983045   -0.2777170566   -0.4004971380  
++0.0876120655   +0.8978209163   -0.4315573290  
++0.4794255386   +0.3417467465   +0.8083070668  
++9.6062557168   -1.7418601445   -163.1860465063
+
+
+Projecting H angle variation (mech. degrees):  Max. H angle = +13.8006  , Min. H angle = -8.3667   
+Projecting V angle variation (mech. degrees):  Max. V angle = +13.9402  , Min. V angle = -8.9530   
+

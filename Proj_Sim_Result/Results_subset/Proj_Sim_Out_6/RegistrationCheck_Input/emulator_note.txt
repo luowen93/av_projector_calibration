@@ -1,0 +1,1 @@
+Central Location, Delta(YMirrorNormalPhiRadian)=0.004 rad

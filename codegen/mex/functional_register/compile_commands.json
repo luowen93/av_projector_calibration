@@ -1,0 +1,290 @@
+[
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   functional_register_data.c /Fobuild\\win64\\functional_register_data.obj",
+    "file": "functional_register_data.c",
+    "output": "build/win64/functional_register_data.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   rt_nonfinite.c /Fobuild\\win64\\rt_nonfinite.obj",
+    "file": "rt_nonfinite.c",
+    "output": "build/win64/rt_nonfinite.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   functional_register_initialize.c /Fobuild\\win64\\functional_register_initialize.obj",
+    "file": "functional_register_initialize.c",
+    "output": "build/win64/functional_register_initialize.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   functional_register_terminate.c /Fobuild\\win64\\functional_register_terminate.obj",
+    "file": "functional_register_terminate.c",
+    "output": "build/win64/functional_register_terminate.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   functional_register.c /Fobuild\\win64\\functional_register.obj",
+    "file": "functional_register.c",
+    "output": "build/win64/functional_register.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   calc_rays.c /Fobuild\\win64\\calc_rays.obj",
+    "file": "calc_rays.c",
+    "output": "build/win64/calc_rays.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   Rq.c /Fobuild\\win64\\Rq.obj",
+    "file": "Rq.c",
+    "output": "build/win64/Rq.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   pnp_solve.c /Fobuild\\win64\\pnp_solve.obj",
+    "file": "pnp_solve.c",
+    "output": "build/win64/pnp_solve.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   eml_mtimes_helper.c /Fobuild\\win64\\eml_mtimes_helper.obj",
+    "file": "eml_mtimes_helper.c",
+    "output": "build/win64/eml_mtimes_helper.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   mtimes.c /Fobuild\\win64\\mtimes.obj",
+    "file": "mtimes.c",
+    "output": "build/win64/mtimes.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   eig.c /Fobuild\\win64\\eig.obj",
+    "file": "eig.c",
+    "output": "build/win64/eig.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   anyNonFinite.c /Fobuild\\win64\\anyNonFinite.obj",
+    "file": "anyNonFinite.c",
+    "output": "build/win64/anyNonFinite.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   xnrm2.c /Fobuild\\win64\\xnrm2.obj",
+    "file": "xnrm2.c",
+    "output": "build/win64/xnrm2.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   warning.c /Fobuild\\win64\\warning.obj",
+    "file": "warning.c",
+    "output": "build/win64/warning.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   rand.c /Fobuild\\win64\\rand.obj",
+    "file": "rand.c",
+    "output": "build/win64/rand.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   norm.c /Fobuild\\win64\\norm.obj",
+    "file": "norm.c",
+    "output": "build/win64/norm.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   pinv.c /Fobuild\\win64\\pinv.obj",
+    "file": "pinv.c",
+    "output": "build/win64/pinv.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   mean.c /Fobuild\\win64\\mean.obj",
+    "file": "mean.c",
+    "output": "build/win64/mean.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   combineVectorElements.c /Fobuild\\win64\\combineVectorElements.obj",
+    "file": "combineVectorElements.c",
+    "output": "build/win64/combineVectorElements.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   sumMatrixIncludeNaN.c /Fobuild\\win64\\sumMatrixIncludeNaN.obj",
+    "file": "sumMatrixIncludeNaN.c",
+    "output": "build/win64/sumMatrixIncludeNaN.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   repmat.c /Fobuild\\win64\\repmat.obj",
+    "file": "repmat.c",
+    "output": "build/win64/repmat.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   sum.c /Fobuild\\win64\\sum.obj",
+    "file": "sum.c",
+    "output": "build/win64/sum.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   find.c /Fobuild\\win64\\find.obj",
+    "file": "find.c",
+    "output": "build/win64/find.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   indexShapeCheck.c /Fobuild\\win64\\indexShapeCheck.obj",
+    "file": "indexShapeCheck.c",
+    "output": "build/win64/indexShapeCheck.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   ifWhileCond.c /Fobuild\\win64\\ifWhileCond.obj",
+    "file": "ifWhileCond.c",
+    "output": "build/win64/ifWhileCond.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   diag.c /Fobuild\\win64\\diag.obj",
+    "file": "diag.c",
+    "output": "build/win64/diag.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   svd.c /Fobuild\\win64\\svd.obj",
+    "file": "svd.c",
+    "output": "build/win64/svd.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   xzsvdc.c /Fobuild\\win64\\xzsvdc.obj",
+    "file": "xzsvdc.c",
+    "output": "build/win64/xzsvdc.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   xzlangeM.c /Fobuild\\win64\\xzlangeM.obj",
+    "file": "xzlangeM.c",
+    "output": "build/win64/xzlangeM.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   xdotc.c /Fobuild\\win64\\xdotc.obj",
+    "file": "xdotc.c",
+    "output": "build/win64/xdotc.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   det.c /Fobuild\\win64\\det.obj",
+    "file": "det.c",
+    "output": "build/win64/det.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   project_close_points.c /Fobuild\\win64\\project_close_points.obj",
+    "file": "project_close_points.c",
+    "output": "build/win64/project_close_points.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   solve_transform.c /Fobuild\\win64\\solve_transform.obj",
+    "file": "solve_transform.c",
+    "output": "build/win64/solve_transform.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   interface\\_coder_functional_register_api.c /Fobuild\\win64\\_coder_functional_register_api.obj",
+    "file": "interface/_coder_functional_register_api.c",
+    "output": "build/win64/_coder_functional_register_api.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   interface\\_coder_functional_register_mex.c /Fobuild\\win64\\_coder_functional_register_mex.obj",
+    "file": "interface/_coder_functional_register_mex.c",
+    "output": "build/win64/_coder_functional_register_mex.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   eml_int_forloop_overflow_check.c /Fobuild\\win64\\eml_int_forloop_overflow_check.obj",
+    "file": "eml_int_forloop_overflow_check.c",
+    "output": "build/win64/eml_int_forloop_overflow_check.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   xscal.c /Fobuild\\win64\\xscal.obj",
+    "file": "xscal.c",
+    "output": "build/win64/xscal.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   xzlarf.c /Fobuild\\win64\\xzlarf.obj",
+    "file": "xzlarf.c",
+    "output": "build/win64/xzlarf.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   xgehrd.c /Fobuild\\win64\\xgehrd.obj",
+    "file": "xgehrd.c",
+    "output": "build/win64/xgehrd.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   sqrt.c /Fobuild\\win64\\sqrt.obj",
+    "file": "sqrt.c",
+    "output": "build/win64/sqrt.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   xaxpy.c /Fobuild\\win64\\xaxpy.obj",
+    "file": "xaxpy.c",
+    "output": "build/win64/xaxpy.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   xrot.c /Fobuild\\win64\\xrot.obj",
+    "file": "xrot.c",
+    "output": "build/win64/xrot.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   xswap.c /Fobuild\\win64\\xswap.obj",
+    "file": "xswap.c",
+    "output": "build/win64/xswap.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   xzlascl.c /Fobuild\\win64\\xzlascl.obj",
+    "file": "xzlascl.c",
+    "output": "build/win64/xzlascl.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   div.c /Fobuild\\win64\\div.obj",
+    "file": "div.c",
+    "output": "build/win64/div.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   functional_register_emxutil.c /Fobuild\\win64\\functional_register_emxutil.obj",
+    "file": "functional_register_emxutil.c",
+    "output": "build/win64/functional_register_emxutil.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   interface\\_coder_functional_register_info.c /Fobuild\\win64\\_coder_functional_register_info.obj",
+    "file": "interface/_coder_functional_register_info.c",
+    "output": "build/win64/_coder_functional_register_info.obj"
+  },
+  {
+    "directory": "C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\\codegen\\mex\\functional_register",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Local Math\\MATLAB-VM-Local\\ProjectionSimulation_Dec_25\" /I \".\\interface\" /I \"C:\\Program Files\\MATLAB\\R2024b\\extern\\include\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex   \"C:\\Program Files\\MATLAB\\R2024b\\extern\\version\\c_mexapi_version.c\" /Fobuild\\win64\\c_mexapi_version.obj",
+    "file": "C:/Program Files/MATLAB/R2024b/extern/version/c_mexapi_version.c",
+    "output": "build/win64/c_mexapi_version.obj"
+  }
+]

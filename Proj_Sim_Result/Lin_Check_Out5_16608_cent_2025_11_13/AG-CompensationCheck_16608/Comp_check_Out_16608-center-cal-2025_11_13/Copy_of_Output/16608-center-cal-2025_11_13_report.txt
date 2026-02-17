@@ -1,0 +1,37 @@
+This File: Output\16608-center-cal-2025_11_13_report.txt
+
+####################################################################
+
+Verifier 
+
+********************************************
+CASE NAME = 16608-center-cal-2025_11_13
+
+Processed on: 17-Nov-2025 15:53:59
+
+Inputted file with raw targets data: Input\center_scannedFounddacs.txt
+
+Galvo Mirrors Separation (inches) = 0.380000
+
+Refined Transformation:
+0.999978 -0.004535 0.004904
+0.004578 0.999950 -0.008899
+-0.004864 0.008922 0.999948
+-7.888839 0.010513 -108.275233
+rms error = 0.001179
+
+#################################################################
+
+LINEAR DISCREPANCY STATISTICS (inches):
+
+Max X discrepancy of +0.00538 inches occurred at target with label # 288
+Max Y discrepancy of +0.00705 inches occurred at target with label # 182
+Max Total discrepancy of 0.00714 inches occurred at target with label # 182
+
+RMS of X discrepancies is 0.00096 inches
+RMS of Y discrepancies is 0.00111 inches
+
+RMS of Total Discrepancies is 0.00147 inches
+
+*****************************************************************
+

@@ -1,0 +1,53 @@
+This File: Sim_Data\RegistrationCheck_Output\RegistrationCheck_report.txt
+
+####################################################################
+
+REGISTRATION CHECK
+
+********************************************
+
+CASE NAME = MV_CLR_16567_RIGHT
+
+Processed on: 16-Feb-2026 14:24:38
+
+Input targets angles are in dac units
+
+Using dacs fitting interpolation/non-linearity correction!
+
+Projector Type used in Ideal Model for discrepancy calculation - Long Throw
+
+*********
+Emulator Note String: MV-CLR_16567 right scan unit 16567
+
+Entered Registration Check Note: MV_CLR_16567_RIGHT batch run
+
+***************************************************************
+
+Calculated Transformation:
++0.8986637243   -0.0084067747   -0.4385576779  
++0.0032734821   +0.9999170161   -0.0124597465  
++0.4386260310   +0.0097615114   +0.8986166690  
+-7.4927364462   +0.1369926082   -141.7729472083
+
+rms error = 0.006404
+
+Initial Transform :
++1.0000000000   +0.0000000000   +0.0000000000  
+-0.0000000000   +1.0000000000   +0.0000000000  
++0.0000000000   -0.0000000000   +1.0000000000  
+-7.0000000000   +0.0000000000   -120.0000000000
+
+#################################################################
+
+LINEAR DISCREPANCY STATISTICS (inches):
+
+Max X discrepancy of +0.02311 inches occurred at target with label # 288
+Max Y discrepancy of -0.00960 inches occurred at target with label # 256
+Max Total discrepancy of 0.02324 inches occurred at target with label # 288
+
+RMS of X discrepancies is 0.00609 inches
+RMS of Y discrepancies is 0.00302 inches
+
+RMS of Total Discrepancies is 0.00680 inches
+
+*****************************************************************

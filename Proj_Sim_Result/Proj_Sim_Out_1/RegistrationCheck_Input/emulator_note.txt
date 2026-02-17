@@ -1,0 +1,1 @@
+Central Location.  Delta LaserInputRayPhiRadians = -0.002

@@ -1,0 +1,1 @@
+Central Location, Delta(LaserInputRayThetaRadians)=0.015

@@ -1,0 +1,6 @@
+PX=70
+PY=0
+PZ=135
+omega=0
+phi=0.5
+kappa=-0.1

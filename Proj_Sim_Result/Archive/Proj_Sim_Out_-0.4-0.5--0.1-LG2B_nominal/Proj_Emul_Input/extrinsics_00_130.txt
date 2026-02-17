@@ -1,0 +1,6 @@
+PX=0
+PY=0
+PZ=130
+omega=0
+phi=0
+kappa=0

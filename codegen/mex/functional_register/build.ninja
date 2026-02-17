@@ -1,0 +1,93 @@
+# CompilerName=msvc170
+# Mode=optim
+ninja_required_version = 1.3
+
+# Basic folders
+root = .
+builddir = $root\build\win64
+matlabdir = C:\Program Files\MATLAB\R2024b
+startdir = C:\Local Math\MATLAB-VM-Local\ProjectionSimulation_Dec_25
+
+# Toolchain information
+cc = cl
+cxx = cl
+linker = link
+linkerxx = link
+
+cflags =  /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I "$root" /I "$startdir" /I "$root\interface" /I "$matlabdir\extern\include" /I "." -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex  
+
+cxxflags =  /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I "$root" /I "$startdir" /I "$root\interface" /I "$matlabdir\extern\include" /I "." -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=functional_register_mex  
+
+ldflags =  /nologo    /DLL /LIBPATH:"$matlabdir\extern\lib\win64\microsoft" libmx.lib libmex.lib libmat.lib kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib  /out:"functional_register_mex.mexw64" /LIBPATH:"$matlabdir\extern\lib\win64\microsoft" libmwblas.lib libmwlapack.lib libemlrt.lib libcovrt.lib libut.lib libmwmathutil.lib  /export:mexFunction /export:mexfilerequiredapiversion /export:emlrtMexFcnProperties /export:functional_register /export:functional_register_initialize /export:functional_register_terminate /export:functional_register_atexit /export:emxEnsureCapacity_int32_T /export:emxEnsureCapacity_boolean_T /export:emxFree_int32_T /export:emxFree_boolean_T /export:emxInit_int32_T /export:emxInit_boolean_T /export:emxFree_real_T /export:emxInit_real_T /export:emxEnsureCapacity_real_T
+
+ldxxflags =  /nologo    /DLL /LIBPATH:"$matlabdir\extern\lib\win64\microsoft" libmx.lib libmex.lib libmat.lib kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib libMatlabDataArray.lib libMatlabEngine.lib  /out:"functional_register_mex.mexw64" /LIBPATH:"$matlabdir\extern\lib\win64\microsoft" libmwblas.lib libmwlapack.lib libemlrt.lib libcovrt.lib libut.lib libmwmathutil.lib  /export:mexFunction /export:mexfilerequiredapiversion /export:emlrtMexFcnProperties /export:functional_register /export:functional_register_initialize /export:functional_register_terminate /export:functional_register_atexit /export:emxEnsureCapacity_int32_T /export:emxEnsureCapacity_boolean_T /export:emxFree_int32_T /export:emxFree_boolean_T /export:emxInit_int32_T /export:emxInit_boolean_T /export:emxFree_real_T /export:emxInit_real_T /export:emxEnsureCapacity_real_T
+
+linkobjs = 
+
+# Build Rules
+rule cc
+    command = $cc $cflags $in /Fo$out
+
+rule cxx
+    command = $cxx $cxxflags $in /Fo$out
+
+rule link
+    command = $linker @$out.rsp $linkobjs $ldflags
+    rspfile = $out.rsp
+    rspfile_content = $in
+
+rule linkxx
+    command = $linkerxx $in $linkobjs $ldxxflags
+
+# Build
+build $builddir\functional_register_data.obj : cc $root\functional_register_data.c
+build $builddir\rt_nonfinite.obj : cc $root\rt_nonfinite.c
+build $builddir\functional_register_initialize.obj : cc $root\functional_register_initialize.c
+build $builddir\functional_register_terminate.obj : cc $root\functional_register_terminate.c
+build $builddir\functional_register.obj : cc $root\functional_register.c
+build $builddir\calc_rays.obj : cc $root\calc_rays.c
+build $builddir\Rq.obj : cc $root\Rq.c
+build $builddir\pnp_solve.obj : cc $root\pnp_solve.c
+build $builddir\eml_mtimes_helper.obj : cc $root\eml_mtimes_helper.c
+build $builddir\mtimes.obj : cc $root\mtimes.c
+build $builddir\eig.obj : cc $root\eig.c
+build $builddir\anyNonFinite.obj : cc $root\anyNonFinite.c
+build $builddir\xnrm2.obj : cc $root\xnrm2.c
+build $builddir\warning.obj : cc $root\warning.c
+build $builddir\rand.obj : cc $root\rand.c
+build $builddir\norm.obj : cc $root\norm.c
+build $builddir\pinv.obj : cc $root\pinv.c
+build $builddir\mean.obj : cc $root\mean.c
+build $builddir\combineVectorElements.obj : cc $root\combineVectorElements.c
+build $builddir\sumMatrixIncludeNaN.obj : cc $root\sumMatrixIncludeNaN.c
+build $builddir\repmat.obj : cc $root\repmat.c
+build $builddir\sum.obj : cc $root\sum.c
+build $builddir\find.obj : cc $root\find.c
+build $builddir\indexShapeCheck.obj : cc $root\indexShapeCheck.c
+build $builddir\ifWhileCond.obj : cc $root\ifWhileCond.c
+build $builddir\diag.obj : cc $root\diag.c
+build $builddir\svd.obj : cc $root\svd.c
+build $builddir\xzsvdc.obj : cc $root\xzsvdc.c
+build $builddir\xzlangeM.obj : cc $root\xzlangeM.c
+build $builddir\xdotc.obj : cc $root\xdotc.c
+build $builddir\det.obj : cc $root\det.c
+build $builddir\project_close_points.obj : cc $root\project_close_points.c
+build $builddir\solve_transform.obj : cc $root\solve_transform.c
+build $builddir\_coder_functional_register_api.obj : cc $root\interface\_coder_functional_register_api.c
+build $builddir\_coder_functional_register_mex.obj : cc $root\interface\_coder_functional_register_mex.c
+build $builddir\eml_int_forloop_overflow_check.obj : cc $root\eml_int_forloop_overflow_check.c
+build $builddir\xscal.obj : cc $root\xscal.c
+build $builddir\xzlarf.obj : cc $root\xzlarf.c
+build $builddir\xgehrd.obj : cc $root\xgehrd.c
+build $builddir\sqrt.obj : cc $root\sqrt.c
+build $builddir\xaxpy.obj : cc $root\xaxpy.c
+build $builddir\xrot.obj : cc $root\xrot.c
+build $builddir\xswap.obj : cc $root\xswap.c
+build $builddir\xzlascl.obj : cc $root\xzlascl.c
+build $builddir\div.obj : cc $root\div.c
+build $builddir\functional_register_emxutil.obj : cc $root\functional_register_emxutil.c
+build $builddir\_coder_functional_register_info.obj : cc $root\interface\_coder_functional_register_info.c
+build $builddir\c_mexapi_version.obj : cc $matlabdir\extern\version\c_mexapi_version.c
+
+# Link
+build $root\functional_register_mex.mexw64 : link $builddir\functional_register_data.obj $builddir\rt_nonfinite.obj $builddir\functional_register_initialize.obj $builddir\functional_register_terminate.obj $builddir\functional_register.obj $builddir\calc_rays.obj $builddir\Rq.obj $builddir\pnp_solve.obj $builddir\eml_mtimes_helper.obj $builddir\mtimes.obj $builddir\eig.obj $builddir\anyNonFinite.obj $builddir\xnrm2.obj $builddir\warning.obj $builddir\rand.obj $builddir\norm.obj $builddir\pinv.obj $builddir\mean.obj $builddir\combineVectorElements.obj $builddir\sumMatrixIncludeNaN.obj $builddir\repmat.obj $builddir\sum.obj $builddir\find.obj $builddir\indexShapeCheck.obj $builddir\ifWhileCond.obj $builddir\diag.obj $builddir\svd.obj $builddir\xzsvdc.obj $builddir\xzlangeM.obj $builddir\xdotc.obj $builddir\det.obj $builddir\project_close_points.obj $builddir\solve_transform.obj $builddir\_coder_functional_register_api.obj $builddir\_coder_functional_register_mex.obj $builddir\eml_int_forloop_overflow_check.obj $builddir\xscal.obj $builddir\xzlarf.obj $builddir\xgehrd.obj $builddir\sqrt.obj $builddir\xaxpy.obj $builddir\xrot.obj $builddir\xswap.obj $builddir\xzlascl.obj $builddir\div.obj $builddir\functional_register_emxutil.obj $builddir\_coder_functional_register_info.obj $builddir\c_mexapi_version.obj 

@@ -1,0 +1,53 @@
+This File: Sim_Data\RegistrationCheck_Output\RegistrationCheck_report.txt
+
+####################################################################
+
+REGISTRATION CHECK
+
+********************************************
+
+CASE NAME = 000-LG2B_nominal
+
+Processed on: 16-Dec-2025 20:22:03
+
+Input targets angles are in dac units
+
+NO dacs fitting interpolation/non-linearity correction in use
+
+Projector Type used in Ideal Model for discrepancy calculation - Long Throw
+
+*********
+Entered Note: Central Location 000-130in, nominal model parameters
+
+errorthres = 1e-4
+
+***************************************************************
+
+Calculated Transformation:
++0.9999999999   -0.0000000064   -0.0000113393  
++0.0000000064   +1.0000000000   -0.0000001710  
++0.0000113393   +0.0000001710   +0.9999999999  
+-0.0000723495   -0.0000017591   -130.0007423797
+
+rms error = 0.000298
+
+Initial Transform :
++1.0000000000   +0.0000000000   +0.0000000000  
+-0.0000000000   +1.0000000000   +0.0000000000  
++0.0000000000   -0.0000000000   +1.0000000000  
+-0.0000000000   +0.0000000000   -130.0000000000
+
+#################################################################
+
+LINEAR DISCREPANCY STATISTICS (inches):
+
+Max X discrepancy of -0.00044 inches occurred at target with label # 281
+Max Y discrepancy of -0.00061 inches occurred at target with label # 289
+Max Total discrepancy of 0.00069 inches occurred at target with label # 289
+
+RMS of X discrepancies is 0.00017 inches
+RMS of Y discrepancies is 0.00022 inches
+
+RMS of Total Discrepancies is 0.00028 inches
+
+*****************************************************************

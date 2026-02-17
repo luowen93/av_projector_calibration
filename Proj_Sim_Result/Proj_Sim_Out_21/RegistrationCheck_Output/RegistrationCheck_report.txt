@@ -1,0 +1,53 @@
+This File: Sim_Data\RegistrationCheck_Output\RegistrationCheck_report.txt
+
+####################################################################
+
+REGISTRATION CHECK
+
+********************************************
+
+CASE NAME = 21
+
+Processed on: 21-Dec-2025 16:22:00
+
+Input targets angles are in dac units
+
+NO dacs fitting interpolation/non-linearity correction in use
+
+Projector Type used in Ideal Model for discrepancy calculation - Long Throw
+
+*********
+Emulator Note String: Central Location, Delta(LaserInputRayThetaRadians)=0.015
+
+Entered Registration Check Note: Central Location, Delta(LaserInputRayThetaRadians)=0.015
+
+***************************************************************
+
+Calculated Transformation:
++1.0000000000   -0.0000000003   -0.0000016077  
++0.0000000003   +1.0000000000   -0.0000000217  
++0.0000016077   +0.0000000217   +1.0000000000  
+-0.0000118962   -0.0000001658   -130.0000772562
+
+rms error = 0.000033
+
+Initial Transform :
++1.0000000000   +0.0000000000   +0.0000000000  
+-0.0000000000   +1.0000000000   +0.0000000000  
++0.0000000000   -0.0000000000   +1.0000000000  
+-0.0000000000   +0.0000000000   -130.0000000000
+
+#################################################################
+
+LINEAR DISCREPANCY STATISTICS (inches):
+
+Max X discrepancy of -0.00005 inches occurred at target with label # 283
+Max Y discrepancy of -0.00007 inches occurred at target with label # 289
+Max Total discrepancy of 0.00008 inches occurred at target with label # 289
+
+RMS of X discrepancies is 0.00002 inches
+RMS of Y discrepancies is 0.00002 inches
+
+RMS of Total Discrepancies is 0.00003 inches
+
+*****************************************************************

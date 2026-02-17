@@ -1,0 +1,53 @@
+This File: Sim_Data\RegistrationCheck_Output\RegistrationCheck_report.txt
+
+####################################################################
+
+REGISTRATION CHECK
+
+********************************************
+
+CASE NAME = 21A
+
+Processed on: 21-Dec-2025 16:11:16
+
+Input targets angles are in dac units
+
+NO dacs fitting interpolation/non-linearity correction in use
+
+Projector Type used in Ideal Model for discrepancy calculation - Long Throw
+
+*********
+Emulator Note String: PX=70, PY=60,PZ=135, omega=-0.4, phi=0.5, kappa=-0.1, Delta(LaserInputRayThetaRadians)=0.015
+
+Entered Registration Check Note: PX=70, PY=60,PZ=135, omega=-0.4, phi=0.5, kappa=-0.1, Delta(LaserInputRayThetaRadians)=0.015
+
+***************************************************************
+
+Calculated Transformation:
++0.8731987630   -0.2777165966   -0.4004964572  
++0.0876126068   +0.8978214455   -0.4315561181  
++0.4794246045   +0.3417457299   +0.8083080506  
++9.6062772274   -1.7418534396   -163.1862140214
+
+rms error = 0.000046
+
+Initial Transform :
++0.8731983045   -0.2777170566   -0.4004971380  
++0.0876120655   +0.8978209163   -0.4315573290  
++0.4794255386   +0.3417467465   +0.8083070668  
++9.6062557168   -1.7418601445   -163.1860465063
+
+#################################################################
+
+LINEAR DISCREPANCY STATISTICS (inches):
+
+Max X discrepancy of -0.00007 inches occurred at target with label # 273
+Max Y discrepancy of -0.00008 inches occurred at target with label # 306
+Max Total discrepancy of 0.00009 inches occurred at target with label # 306
+
+RMS of X discrepancies is 0.00003 inches
+RMS of Y discrepancies is 0.00003 inches
+
+RMS of Total Discrepancies is 0.00005 inches
+
+*****************************************************************

@@ -1,0 +1,1 @@
+Central Location, Delta(XMirrorNormalThetaRadians) = -0.001 rad

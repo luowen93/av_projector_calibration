@@ -1,0 +1,1 @@
+Delta(YGalvoAxisPhiRadians) = +0.002 rad

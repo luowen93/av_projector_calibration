@@ -1,0 +1,1 @@
+PX=70, PY=60,PZ=135, omega=-0.4, phi=0.5, kappa=-0.1, Delta(LaserInputRayThetaRadians)=0.015

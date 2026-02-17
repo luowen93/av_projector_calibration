@@ -1,0 +1,53 @@
+This File: Sim_Data\RegistrationCheck_Output\RegistrationCheck_report.txt
+
+####################################################################
+
+REGISTRATION CHECK
+
+********************************************
+
+CASE NAME = MV_CLR_arkdirslope_16567_RIGHT
+
+Processed on: 16-Feb-2026 15:53:49
+
+Input targets angles are in dac units
+
+Using dacs fitting interpolation/non-linearity correction!
+
+Projector Type used in Ideal Model for discrepancy calculation - Long Throw
+
+*********
+Emulator Note String: MV-CLR-arkdirslope_16567 right scan
+
+Entered Registration Check Note: MV_CLR_arkdirslope_16567_RIGHT batch run
+
+***************************************************************
+
+Calculated Transformation:
++0.8988569794   -0.0084056603   -0.4381614719  
++0.0032754145   +0.9999169684   -0.0124630612  
++0.4382298509   +0.0097673491   +0.8988098779  
+-7.4987824870   +0.1370316731   -141.5691714723
+
+rms error = 0.005683
+
+Initial Transform :
++1.0000000000   +0.0000000000   +0.0000000000  
+-0.0000000000   +1.0000000000   +0.0000000000  
++0.0000000000   -0.0000000000   +1.0000000000  
+-7.0000000000   +0.0000000000   -120.0000000000
+
+#################################################################
+
+LINEAR DISCREPANCY STATISTICS (inches):
+
+Max X discrepancy of +0.02027 inches occurred at target with label # 288
+Max Y discrepancy of -0.01366 inches occurred at target with label # 253
+Max Total discrepancy of 0.02043 inches occurred at target with label # 288
+
+RMS of X discrepancies is 0.00445 inches
+RMS of Y discrepancies is 0.00427 inches
+
+RMS of Total Discrepancies is 0.00616 inches
+
+*****************************************************************
