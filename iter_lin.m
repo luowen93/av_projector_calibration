@@ -1,5 +1,5 @@
 function return_struct = iter_lin(process_number, var_count, num_cycles, target_array, meshgrid_x, meshgrid_y, ...
-                                 lookup_x_init, lookup_y_init, init_modelparams_vec)
+                                 lookup_x_init, lookup_y_init, init_modelparams_vec, smooth_opts)
 % iter_lin.m - Iterative Linearization Process.  Optionally runs final
 %              calibration at the end.
 
@@ -74,11 +74,18 @@ fig_y = figure('NumberTitle', 'off', 'Name', 'V Fit' , 'MenuBar', 'none', 'Units
 
 % LINEARIZATION CONSTANTS:
 
-% Local regression smoothing parameters:
-smooth_span_coarse = 0.30;    % span for initial cycles (30%)
-smooth_span_fine   = 0.15;    % span for refinement cycles (15%)
-smooth_refine_cycle = 16;     % cycle at which to switch to fine span
-smooth_method = 'quadratic';  % 'linear' (lowess) or 'quadratic' (loess)
+% Local regression smoothing parameters (overridable via smooth_opts):
+if nargin >= 10 && ~isempty(smooth_opts)
+    smooth_span_coarse  = smooth_opts.span_phase1;
+    smooth_span_fine    = smooth_opts.span_phase2;
+    smooth_refine_cycle = smooth_opts.phase2_start;
+    smooth_method       = smooth_opts.method;
+else
+    smooth_span_coarse  = 0.30;    % span for initial cycles (30%)
+    smooth_span_fine    = 0.15;    % span for refinement cycles (15%)
+    smooth_refine_cycle = 16;      % cycle at which to switch to fine span
+    smooth_method       = 'quadratic'; % 'linear' (lowess) or 'quadratic' (loess)
+end
 
 % Bracket margins for the whole angular arrays span to assure generation of satisfactory fits:
 
@@ -91,6 +98,8 @@ V_max_margin = +12.5; % (mech. degrees)   +13.5
 
 if var_count == 7
    cal_type = 'arkslope';
+elseif var_count == 3
+   cal_type = 'arkdir';
 else % assume 'arkdirslope'
    cal_type = 'arkdirslope';
 end

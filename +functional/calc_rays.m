@@ -6,12 +6,26 @@ function [x_arr,u_arr] = calc_rays(proj_params,xDAC,yDAC)
     uy = utils.unitvec(proj_params.yGalvo(2),proj_params.yGalvo(3));
     n1 = utils.unitvec(proj_params.xMirror(1),proj_params.xMirror(2));
     n2 = utils.unitvec(proj_params.yMirror(1),proj_params.yMirror(2));
+    % Mirror-galvo axis coupling: tilt X mirror rest normal by the same
+    % delta rotation that takes the nominal galvo axis to the actual axis.
+    ux_nom = [0, 0, -1];  % unitvec(0, pi) — nominal X galvo axis
+    v_cross = cross(ux_nom, ux);
+    if norm(v_cross) > 1e-12
+        c_dot = dot(ux_nom, ux);
+        delta_q = quat.q_gen(acos(c_dot), v_cross / norm(v_cross));
+        R_delta = quat.Rq(delta_q);
+        n1 = n1 * R_delta;
+    end
     x_arr = zeros(n,3);
     u_arr = zeros(n,3);
     for i = 1:n
         u = utils.unitvec(proj_params.inputRay(1),proj_params.inputRay(2));
         p = proj_params.inputRay(3:5);
-        if( isempty(proj_params.x_cubic) || isempty(proj_params.y_cubic) )
+        % Use linear model if cubic coefficients are empty, all zeros, or contain NaN
+        use_linear = isempty(proj_params.x_cubic) || isempty(proj_params.y_cubic) || ...
+                     all(proj_params.x_cubic == 0) || all(proj_params.y_cubic == 0) || ...
+                     any(isnan(proj_params.x_cubic)) || any(isnan(proj_params.y_cubic));
+        if use_linear
             xTheta = rawx(i)*proj_params.xGalvo(1);
             yTheta = rawy(i)*proj_params.yGalvo(1);
         else

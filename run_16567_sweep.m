@@ -34,31 +34,35 @@ fprintf('Data loaded: %d center, %d left, %d right targets.\n\n', ...
 %% Define experiments
 configs = struct([]);
 
-configs(1).name = 'Q5: quad 0.25->0.15';
-configs(1).span_phase1 = 0.25;
+configs(1).name = 'L7-arkdir: lin 0.30->0.15';
+configs(1).span_phase1 = 0.30;
 configs(1).span_phase2 = 0.15;
-configs(1).method = 'quadratic';
+configs(1).method = 'linear';
+configs(1).var_count = 3;
 
-configs(2).name = 'Q6: quad 0.25->0.10';
-configs(2).span_phase1 = 0.25;
-configs(2).span_phase2 = 0.10;
-configs(2).method = 'quadratic';
+configs(2).name = 'L7-arkslope: lin 0.30->0.15';
+configs(2).span_phase1 = 0.30;
+configs(2).span_phase2 = 0.15;
+configs(2).method = 'linear';
+configs(2).var_count = 7;
 
-configs(3).name = 'Q7: quad 0.30->0.15';
+configs(3).name = 'Q7-arkdir: quad 0.30->0.15';
 configs(3).span_phase1 = 0.30;
 configs(3).span_phase2 = 0.15;
 configs(3).method = 'quadratic';
+configs(3).var_count = 3;
 
-configs(4).name = 'Q8: quad 0.30->0.10';
+configs(4).name = 'Q7-arkslope: quad 0.30->0.15';
 configs(4).span_phase1 = 0.30;
-configs(4).span_phase2 = 0.10;
+configs(4).span_phase2 = 0.15;
 configs(4).method = 'quadratic';
+configs(4).var_count = 7;
 
 num_configs = length(configs);
 num_cycles = 20;
 phase2_start = 16;
 process_number = 1;
-var_count = 5;
+var_count = 3;  % default, overridden per config
 errorthres = 1e-5;
 
 %% Storage for results
@@ -80,7 +84,7 @@ for c = 1:num_configs
     lookup_y_init = zeros(size(meshgrid_y));
 
     try
-        lin_struct = iter_lin(process_number, var_count, num_cycles, target_array, ...
+        lin_struct = iter_lin(process_number, cfg.var_count, num_cycles, target_array, ...
                               meshgrid_x, meshgrid_y, lookup_x_init, lookup_y_init, ...
                               init_modelparams_vec, smooth_opts);
 

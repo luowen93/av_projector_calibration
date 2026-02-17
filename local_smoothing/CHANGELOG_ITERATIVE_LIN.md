@@ -1,5 +1,47 @@
 # Changelog - Iterative Linearization
 
+## [2.1.0] - 2026-02-17
+
+### Changed - local_smooth_fit lookup table approach
+
+Refactored `+functional/local_smooth_fit.m` to use a two-stage evaluation:
+1. `smooth()` builds LOWESS/LOESS model at data points
+2. Duplicate x-values collapsed via `unique`/`accumarray`
+3. Interpolated to a fixed 100-point grid over [-15, 15] via pchip
+4. Final interpolation from lookup table to requested evaluation points
+
+This two-stage approach is MEX-friendly since `smooth()` returns a numeric vector
+and no fit object is needed at evaluation time.
+
+### Changed - Mirror-galvo axis coupling in calc_rays
+
+`+functional/calc_rays.m` now tilts the X mirror rest normal by the delta rotation
+between the nominal galvo axis `[0,0,-1]` and the actual X galvo axis. Also improved
+the cubic coefficient guard to handle all-zeros and NaN cases.
+
+### Changed - iter_lin optional smooth_opts parameter
+
+`iter_lin.m` now accepts an optional 10th argument `smooth_opts` struct to override
+the default 2-phase span schedule. Added `arkdir` (var_count=3) calibration type.
+
+### Changed - Sweep script per-config var_count
+
+`run_16567_sweep.m` updated with per-config `var_count` field and 4 configs comparing
+linear vs quadratic LOESS across `arkdir` (3 params) and `arkslope` (7 params).
+
+### Performance - arkslope improves left/right generalization
+
+| Config | Method | Cal Type | Ctr RMS | Left RMS | Right RMS |
+|---|---|---|---|---|---|
+| L7-arkdir | linear | 3 params | 0.00305 | 0.01361 | 0.01375 |
+| **L7-arkslope** | **linear** | **7 params** | **0.00315** | **0.00968** | **0.01028** |
+| Q7-arkdir | quadratic | 3 params | 0.00301 | 0.01366 | 0.01375 |
+| **Q7-arkslope** | **quadratic** | **7 params** | **0.00302** | **0.01006** | **0.01048** |
+
+`arkslope` (7 params) reduces left/right RMS by ~30% compared to `arkdir` (3 params).
+
+---
+
 ## [2.0.0] - 2026-02-17
 
 ### Changed - LOESS Local Regression Replacement
