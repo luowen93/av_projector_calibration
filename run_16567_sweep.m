@@ -1,8 +1,6 @@
-% run_16567_sweep.m - Parameter sweep for LOESS/LOWESS iterative linearization
+% run_16567_sweep.m - Compare all three fitting methods in iter_lin
 %
-% Runs 4 quadratic (LOESS) configurations with 2-phase span schedule:
-%   Phase 1 (cycles 1-15): wider span
-%   Phase 2 (cycles 16-20): tighter span for refinement
+% Runs piecewise (original), loess1d, and loess1d2d side-by-side.
 
 clear; clc; close all;
 
@@ -34,56 +32,42 @@ fprintf('Data loaded: %d center, %d left, %d right targets.\n\n', ...
 %% Define experiments
 configs = struct([]);
 
-% 2D LOESS span sweep — all use Q7-arkslope (quad 0.30->0.15, 7 params)
-% Only the post-loop 2D LOESS span varies.
-
-configs(1).name = '2D span=0.05';
-configs(1).span_phase1 = 0.30;
-configs(1).span_phase2 = 0.15;
-configs(1).method = 'quadratic';
+% 1. Original piecewise polynomial (Arkady), 15 cycles
+configs(1).name = 'piecewise (original)';
+configs(1).fit_method = 'piecewise';
 configs(1).var_count = 7;
-configs(1).loess2d_span = 0.05;
+configs(1).num_cycles = 15;
+configs(1).span_phase1 = NaN;
+configs(1).span_phase2 = NaN;
+configs(1).method = '';
+configs(1).loess2d_span = 0;
+configs(1).use_lsq = false;
 
-configs(2).name = '2D span=0.10';
+% 2. 1D LOESS only, 20 cycles, no post-2D
+configs(2).name = 'loess1d';
+configs(2).fit_method = 'loess1d';
+configs(2).var_count = 7;
+configs(2).num_cycles = 20;
 configs(2).span_phase1 = 0.30;
 configs(2).span_phase2 = 0.15;
 configs(2).method = 'quadratic';
-configs(2).var_count = 7;
-configs(2).loess2d_span = 0.10;
+configs(2).loess2d_span = 0;
+configs(2).use_lsq = false;
 
-configs(3).name = '2D span=0.20';
+% 3. 1D LOESS + post-loop 2D LOESS (span=0.10), 20 cycles
+configs(3).name = 'loess1d2d (0.10)';
+configs(3).fit_method = 'loess1d2d';
+configs(3).var_count = 7;
+configs(3).num_cycles = 20;
 configs(3).span_phase1 = 0.30;
 configs(3).span_phase2 = 0.15;
 configs(3).method = 'quadratic';
-configs(3).var_count = 7;
-configs(3).loess2d_span = 0.20;
-
-configs(4).name = '2D span=0.30';
-configs(4).span_phase1 = 0.30;
-configs(4).span_phase2 = 0.15;
-configs(4).method = 'quadratic';
-configs(4).var_count = 7;
-configs(4).loess2d_span = 0.30;
-
-configs(5).name = '2D span=0.50';
-configs(5).span_phase1 = 0.30;
-configs(5).span_phase2 = 0.15;
-configs(5).method = 'quadratic';
-configs(5).var_count = 7;
-configs(5).loess2d_span = 0.50;
-
-configs(6).name = 'No 2D (1D only)';
-configs(6).span_phase1 = 0.30;
-configs(6).span_phase2 = 0.15;
-configs(6).method = 'quadratic';
-configs(6).var_count = 7;
-configs(6).loess2d_span = 0;
+configs(3).loess2d_span = 0.10;
+configs(3).use_lsq = false;
 
 num_configs = length(configs);
-num_cycles = 20;
 phase2_start = 16;
 process_number = 1;
-var_count = 3;  % default, overridden per config
 errorthres = 1e-5;
 
 %% Storage for results
@@ -96,6 +80,8 @@ for c = 1:num_configs
     fprintf('  RUN %d/%d: %s\n', c, num_configs, cfg.name);
     fprintf('================================================================\n\n');
 
+    smooth_opts = struct();
+    smooth_opts.fit_method = cfg.fit_method;
     smooth_opts.span_phase1 = cfg.span_phase1;
     smooth_opts.span_phase2 = cfg.span_phase2;
     smooth_opts.phase2_start = phase2_start;
@@ -106,7 +92,7 @@ for c = 1:num_configs
     lookup_y_init = zeros(size(meshgrid_y));
 
     try
-        lin_struct = iter_lin(process_number, cfg.var_count, num_cycles, target_array, ...
+        lin_struct = iter_lin(process_number, cfg.var_count, cfg.num_cycles, target_array, ...
                               meshgrid_x, meshgrid_y, lookup_x_init, lookup_y_init, ...
                               init_modelparams_vec, smooth_opts);
 
@@ -141,7 +127,17 @@ for c = 1:num_configs
             lookup_x_solved, tar_left.Hsteer_dacs, tar_left.Vsteer_dacs, 'linear');
         Vl = tar_left.Vsteer_dacs - interp2(meshgrid_x, meshgrid_y, ...
             lookup_y_solved, tar_left.Hsteer_dacs, tar_left.Vsteer_dacs, 'linear');
-        [R_l, T_l, ~, ~] = functional.register([Hl, Vl], tar_left.xyz, params_solved, errorthres);
+        if cfg.use_lsq
+            fit_data.meshgrid_x = meshgrid_x;
+            fit_data.meshgrid_y = meshgrid_y;
+            fit_data.lookup_x = lookup_x_solved;
+            fit_data.lookup_y = lookup_y_solved;
+            [R_l, T_l, ~, ~] = functional.register_lsq( ...
+                [tar_left.Hsteer_dacs, tar_left.Vsteer_dacs], tar_left.xyz, ...
+                params_solved, errorthres, 'FitData', fit_data);
+        else
+            [R_l, T_l, ~, ~] = functional.register([Hl, Vl], tar_left.xyz, params_solved, errorthres);
+        end
         tar_l = tar_left; tar_l.Hsteer_dacs = Hl; tar_l.Vsteer_dacs = Vl;
         [ls, ~] = compute_discrepancies(tar_l, params_solved, R_l, T_l, e);
 
@@ -150,7 +146,13 @@ for c = 1:num_configs
             lookup_x_solved, tar_right.Hsteer_dacs, tar_right.Vsteer_dacs, 'linear');
         Vr = tar_right.Vsteer_dacs - interp2(meshgrid_x, meshgrid_y, ...
             lookup_y_solved, tar_right.Hsteer_dacs, tar_right.Vsteer_dacs, 'linear');
-        [R_r, T_r, ~, ~] = functional.register([Hr, Vr], tar_right.xyz, params_solved, errorthres);
+        if cfg.use_lsq
+            [R_r, T_r, ~, ~] = functional.register_lsq( ...
+                [tar_right.Hsteer_dacs, tar_right.Vsteer_dacs], tar_right.xyz, ...
+                params_solved, errorthres, 'FitData', fit_data);
+        else
+            [R_r, T_r, ~, ~] = functional.register([Hr, Vr], tar_right.xyz, params_solved, errorthres);
+        end
         tar_r = tar_right; tar_r.Hsteer_dacs = Hr; tar_r.Vsteer_dacs = Vr;
         [rs, ~] = compute_discrepancies(tar_r, params_solved, R_r, T_r, e);
 
@@ -164,6 +166,7 @@ for c = 1:num_configs
         results(c).left_max = ls.MMAX;
         results(c).right_rms = rs.RMSM;
         results(c).right_max = rs.MMAX;
+        results(c).avg_lr = (ls.RMSM + rs.RMSM) / 2;
 
     catch ME
         fprintf('  ERROR: %s\n\n', ME.message);
@@ -180,22 +183,21 @@ end
 %% Print summary table
 fprintf('\n\n');
 fprintf('================================================================\n');
-fprintf('  SWEEP RESULTS SUMMARY\n');
-fprintf('================================================================\n');
-fprintf('  Target to beat: Original piecewise polynomial = 0.00366 center RMS\n\n');
-fprintf('  %-25s  %8s  %8s  %8s  %8s  %8s  %8s  %8s\n', ...
-    'Config', 'Status', 'Ctr RMS', 'Ctr X', 'Ctr Y', 'Ctr Max', 'Lft RMS', 'Rgt RMS');
-fprintf('  %s\n', repmat('-', 1, 100));
+fprintf('  FITTING METHOD COMPARISON\n');
+fprintf('================================================================\n\n');
+fprintf('  %-25s  %8s  %8s  %8s  %8s  %8s  %8s  %8s  %8s\n', ...
+    'Config', 'Status', 'Ctr RMS', 'Ctr X', 'Ctr Y', 'Ctr Max', 'Lft RMS', 'Rgt RMS', 'Avg L/R');
+fprintf('  %s\n', repmat('-', 1, 108));
 
 for c = 1:length(results)
     r = results(c);
     if strcmp(r.status, 'OK')
-        fprintf('  %-25s  %8s  %8.5f  %8.5f  %8.5f  %8.5f  %8.5f  %8.5f\n', ...
+        fprintf('  %-25s  %8s  %8.5f  %8.5f  %8.5f  %8.5f  %8.5f  %8.5f  %8.5f\n', ...
             r.name, r.status, r.center_rms, r.center_rms_x, r.center_rms_y, ...
-            r.center_max, r.left_rms, r.right_rms);
+            r.center_max, r.left_rms, r.right_rms, r.avg_lr);
     else
-        fprintf('  %-25s  %8s  %8s  %8s  %8s  %8s  %8s  %8s\n', ...
-            r.name, 'FAIL', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A');
+        fprintf('  %-25s  %8s  %8s  %8s  %8s  %8s  %8s  %8s  %8s\n', ...
+            r.name, 'FAIL', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A', 'N/A');
     end
 end
 

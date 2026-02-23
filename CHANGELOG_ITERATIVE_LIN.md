@@ -1,5 +1,45 @@
 # Changelog - Iterative Linearization
 
+## [3.0.0] - 2026-02-23
+
+### Changed - Selectable Fitting Methods
+
+`iter_lin.m` now supports three fitting methods switchable via a single variable
+(`fit_method`) at the top of the file. All three share the same outer loop
+(apply correction, calibrate, compute residuals, fit, update lookup tables) and
+differ only in the fitting step and cycle count.
+
+**Methods:**
+- `'piecewise'` — Original 3-region polynomial (Arkady), 15 cycles
+- `'loess1d'` — 1D LOESS with 2-phase span schedule, 20 cycles
+- `'loess1d2d'` — 1D LOESS + post-loop 2D LOESS surface fit, 20 cycles (default)
+
+**Modified files:**
+- `iter_lin.m`
+  - Added `fit_method` selector block with commented descriptions of all methods
+  - Added `switch` block for method-specific constants (cycle count, polyfit
+    orders / LOESS span parameters)
+  - Added `switch` block inside the cycle loop to branch between `piecewise_fit()`
+    and `functional.local_smooth_fit()`
+  - Post-loop 2D LOESS refinement now conditional on `fit_method == 'loess1d2d'`
+  - Extracted original ~120-line piecewise polynomial code into local function
+    `piecewise_fit()` at bottom of file
+  - `fit_method` can be overridden programmatically via `smooth_opts.fit_method`
+- `run_16567_sweep.m` — Updated to compare all three methods side-by-side with
+  per-config `fit_method`, `num_cycles`, and `var_count`
+
+### Performance Comparison (projector 16567, arkslope 7 params)
+
+| Method | Ctr RMS | Ctr Max | Lft RMS | Rgt RMS | Avg L/R |
+|---|---|---|---|---|---|
+| piecewise (15 cyc) | 0.00348 | 0.00993 | 0.01011 | 0.01059 | 0.01035 |
+| loess1d (20 cyc) | 0.00302 (-13%) | 0.00825 (-17%) | 0.01008 | 0.01051 | 0.01030 |
+| loess1d2d (20 cyc, 2D=0.10) | **0.00209 (-40%)** | **0.00726 (-27%)** | 0.01002 | 0.01091 | 0.01046 |
+
+All values in inches. Left/right are validation positions (not used during calibration).
+
+---
+
 ## [2.0.0] - 2026-02-17
 
 ### Changed - LOESS Local Regression Replacement

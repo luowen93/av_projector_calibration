@@ -74,17 +74,83 @@ fig_y = figure('NumberTitle', 'off', 'Name', 'V Fit' , 'MenuBar', 'none', 'Units
 
 % LINEARIZATION CONSTANTS:
 
-% Local regression smoothing parameters (overridable via smooth_opts):
-if nargin >= 10 && ~isempty(smooth_opts)
-    smooth_span_coarse  = smooth_opts.span_phase1;
-    smooth_span_fine    = smooth_opts.span_phase2;
-    smooth_refine_cycle = smooth_opts.phase2_start;
-    smooth_method       = smooth_opts.method;
-else
-    smooth_span_coarse  = 0.30;    % span for initial cycles (30%)
-    smooth_span_fine    = 0.15;    % span for refinement cycles (15%)
-    smooth_refine_cycle = 16;      % cycle at which to switch to fine span
-    smooth_method       = 'quadratic'; % 'linear' (lowess) or 'quadratic' (loess)
+%% ===== FITTING METHOD SELECTION =====
+% Change this variable to switch between fitting methods:
+%
+%   'piecewise'  - Original 3-region polynomial (Arkady), 15 cycles
+%                  Center: order-9 polyfit; edges: order-2 polyfit
+%                  After cycle 4: order-4 polyfit over entire array
+%                  Uses only base MATLAB (polyfit/polyval)
+%
+%   'loess1d'    - 1D LOESS, 2-phase span (0.30/0.15), 20 cycles
+%                  Quadratic local regression via smooth()
+%                  Requires Curve Fitting Toolbox
+%
+%   'loess1d2d'  - 1D LOESS + post-loop 2D LOESS surface fit, 20 cycles
+%                  Same 1D loop as 'loess1d', plus final 2D surface pass
+%                  Captures cross-axis (H x V) residual structure
+%                  Requires Curve Fitting Toolbox
+%
+fit_method = 'loess1d2d';
+
+% Allow programmatic override via smooth_opts.fit_method:
+if nargin >= 10 && ~isempty(smooth_opts) && isfield(smooth_opts, 'fit_method')
+    fit_method = smooth_opts.fit_method;
+end
+
+fprintf('Fitting method: %s\n', fit_method);
+
+%% ===== METHOD-SPECIFIC CONSTANTS =====
+
+switch fit_method
+    case 'piecewise'
+        % Original 3-region polynomial constants:
+        num_cycles_actual = min(num_cycles, 15);
+        Polyfit_order = 9;
+        buttpoint_lower  = -11.0;  % (mech. degrees)
+        buttpoint_upper  = 11.0;
+        low_fit_edge_lower = -9.0;
+        low_fit_edge_upper = 9.0;
+        low_order_ends = 2;
+        cycle_threshold = 4;
+        low_order_whole = 4;
+
+    case 'loess1d'
+        num_cycles_actual = num_cycles;  % typically 20
+        if nargin >= 10 && ~isempty(smooth_opts)
+            smooth_span_coarse  = smooth_opts.span_phase1;
+            smooth_span_fine    = smooth_opts.span_phase2;
+            smooth_refine_cycle = smooth_opts.phase2_start;
+            smooth_method       = smooth_opts.method;
+        else
+            smooth_span_coarse  = 0.30;
+            smooth_span_fine    = 0.15;
+            smooth_refine_cycle = 16;
+            smooth_method       = 'quadratic';
+        end
+
+    case 'loess1d2d'
+        num_cycles_actual = num_cycles;  % typically 20
+        if nargin >= 10 && ~isempty(smooth_opts)
+            smooth_span_coarse  = smooth_opts.span_phase1;
+            smooth_span_fine    = smooth_opts.span_phase2;
+            smooth_refine_cycle = smooth_opts.phase2_start;
+            smooth_method       = smooth_opts.method;
+            if isfield(smooth_opts, 'loess2d_span')
+                loess2d_span = smooth_opts.loess2d_span;
+            else
+                loess2d_span = 0.10;
+            end
+        else
+            smooth_span_coarse  = 0.30;
+            smooth_span_fine    = 0.15;
+            smooth_refine_cycle = 16;
+            smooth_method       = 'quadratic';
+            loess2d_span        = 0.10;
+        end
+
+    otherwise
+        error('iter_lin: Unknown fit_method ''%s''. Use ''piecewise'', ''loess1d'', or ''loess1d2d''.', fit_method);
 end
 
 % Bracket margins for the whole angular arrays span to assure generation of satisfactory fits:
@@ -127,7 +193,7 @@ lookup_y = lookup_y_init;
 
 % *********  ITERATIVE LINEARIZATION CYCLE LOOPS:    **********
 
-for cycle = 1 : num_cycles
+for cycle = 1 : num_cycles_actual
 
    fprintf('\n');
    fprintf('PROCESS %d.  STARTING LINEARIZATION CYCLE  # %d...\n', process_number, cycle);   
@@ -265,19 +331,28 @@ for cycle = 1 : num_cycles
 
    %***********************************************************************
 
-   % Local regression fits (in mechanical degrees):
+   % Fitting residuals (method-dependent):
 
-   if cycle < smooth_refine_cycle
-       smooth_span = smooth_span_coarse;
-   else
-       smooth_span = smooth_span_fine;
+   switch fit_method
+       case 'piecewise'
+           [fit_dH, fit_dV] = piecewise_fit(HdH_arr, VdV_arr, ...
+               Hangle_mechdegrees, Vangle_mechdegrees, num_targets, cycle, ...
+               Polyfit_order, buttpoint_lower, buttpoint_upper, ...
+               low_fit_edge_lower, low_fit_edge_upper, ...
+               low_order_ends, cycle_threshold, low_order_whole, ...
+               Hnum_angles, Vnum_angles);
+
+       case {'loess1d', 'loess1d2d'}
+           if cycle < smooth_refine_cycle
+               smooth_span = smooth_span_coarse;
+           else
+               smooth_span = smooth_span_fine;
+           end
+           fit_dH = functional.local_smooth_fit(HdH_arr(:,1), HdH_arr(:,2), ...
+                                                 Hangle_mechdegrees, smooth_span, smooth_method);
+           fit_dV = functional.local_smooth_fit(VdV_arr(:,1), VdV_arr(:,2), ...
+                                                 Vangle_mechdegrees, smooth_span, smooth_method);
    end
-
-   fit_dH = functional.local_smooth_fit(HdH_arr(:,1), HdH_arr(:,2), ...
-                                         Hangle_mechdegrees, smooth_span, smooth_method);
-
-   fit_dV = functional.local_smooth_fit(VdV_arr(:,1), VdV_arr(:,2), ...
-                                         Vangle_mechdegrees, smooth_span, smooth_method);
 
    %$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
    % PLOTTING
@@ -286,8 +361,8 @@ for cycle = 1 : num_cycles
    nmb = sprintf('Process #  = %d, Cycle #  = %d', process_number, cycle);
 
    % Plotting H angular discrepancies and the fit:
- 
-   figure(fig_x); 
+
+   figure(fig_x);
    plot(HdH_arr(:,1),HdH_arr(:,2), '.b', 'MarkerSize' , 6);
    title(['H angular fit at targets.  ' nmb], 'FontWeight', 'bold');
    if cycle == 1
@@ -306,7 +381,7 @@ for cycle = 1 : num_cycles
    % **************************************************************************
 
    % Plotting V angular discrepancies and the fit:
-  
+
    figure(fig_y);
    plot(VdV_arr(:,1),VdV_arr(:,2),'.g', 'MarkerSize' , 6);
    title(['V angular fit at targets.  ' nmb], 'FontWeight', 'bold');
@@ -351,7 +426,7 @@ for cycle = 1 : num_cycles
 
    %^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-   % Updating 2D correction lookup tables. They have repeated rows and 
+   % Updating 2D correction lookup tables. They have repeated rows and
    % columns, so, effectively, they work like single-dimentional lookups on a
    % 2D mesh grid.
 
@@ -368,7 +443,7 @@ for cycle = 1 : num_cycles
 %   To make pause at the end of the first 2 cycles  and the last cycle and to be able to take a
 %   snapshot of the screen as needed:
 
-   if ~batchStartupOptionUsed && ((cycle == 1) || (cycle == 2) || (cycle == num_cycles))
+   if ~batchStartupOptionUsed && ((cycle == 1) || (cycle == 2) || (cycle == num_cycles_actual))
 
        msgbox('Hit any key TWICE to continue');
        pause;
@@ -384,16 +459,9 @@ end % cycles
 delete(fig_x);
 delete(fig_y);
 
-%% ===== 2D LOESS refinement of lookup tables =====
+%% ===== 2D LOESS refinement of lookup tables (loess1d2d only) =====
 
-% Determine 2D span from smooth_opts (0 or absent = skip 2D refinement):
-if nargin >= 10 && ~isempty(smooth_opts) && isfield(smooth_opts, 'loess2d_span')
-    loess2d_span = smooth_opts.loess2d_span;
-else
-    loess2d_span = 0.10;  % default
-end
-
-if loess2d_span > 0
+if strcmp(fit_method, 'loess1d2d') && loess2d_span > 0
 
     fprintf('\nStarting 2D LOESS refinement of lookup tables (span = %.2f)...\n', loess2d_span);
 
@@ -452,10 +520,10 @@ if loess2d_span > 0
     fprintf('2D LOESS refinement complete.\n');
 
 else
-    fprintf('\n2D LOESS refinement skipped (span = 0).\n');
+    if strcmp(fit_method, 'loess1d2d')
+        fprintf('\n2D LOESS refinement skipped (span = 0).\n');
+    end
 end
-
-fprintf('2D LOESS refinement complete (span = %.2f).\n', loess2d_span);
 
 %% =========================================================
 
@@ -485,11 +553,117 @@ end % function
 %*************************************************************************
 
 function newdacs_struct  = points2dacs_new(params,points)
-   
+
    [dacs, flag_struct] = functional.solve_projection(params, points, 3, false);
 
    newdacs_struct.dacs = dacs;
    newdacs_struct.status = flag_struct.value; % 0 -success, 1 - failure
    newdacs_struct.error_str = flag_struct.desc;
+end
+
+%*************************************************************************
+
+function [fit_dH, fit_dV] = piecewise_fit(HdH_arr, VdV_arr, ...
+    Hangle_mechdegrees, Vangle_mechdegrees, num_targets, cycle, ...
+    Polyfit_order, buttpoint_lower, buttpoint_upper, ...
+    low_fit_edge_lower, low_fit_edge_upper, ...
+    low_order_ends, cycle_threshold, low_order_whole, ...
+    Hnum_angles, Vnum_angles)
+% PIECEWISE_FIT  Original 3-region polynomial fitting (Arkady).
+%
+%   Composes a piecewise fit from:
+%     - Lower edge: low-order polyfit below buttpoint_lower
+%     - Center:     high-order polyfit between buttpoint_lower and buttpoint_upper
+%     - Upper edge: low-order polyfit above buttpoint_upper
+%   After cycle_threshold, switches to a single low_order_whole polyfit.
+
+   % Split data into lower/upper subarrays for low-order edge fits:
+
+   HdH_arr_lower = [];
+   Hindex_lower = 1;
+   HdH_arr_upper = [];
+   Hindex_upper = 1;
+
+   VdV_arr_lower = [];
+   Vindex_lower = 1;
+   VdV_arr_upper = [];
+   Vindex_upper = 1;
+
+   for i = 1 : num_targets
+     if HdH_arr(i,1) < low_fit_edge_lower
+        HdH_arr_lower(Hindex_lower,1) = HdH_arr(i,1); %#ok<AGROW>
+        HdH_arr_lower(Hindex_lower,2) = HdH_arr(i,2); %#ok<AGROW>
+        Hindex_lower = Hindex_lower + 1;
+     elseif HdH_arr(i,1) > low_fit_edge_upper
+        HdH_arr_upper(Hindex_upper,1) = HdH_arr(i,1); %#ok<AGROW>
+        HdH_arr_upper(Hindex_upper,2) = HdH_arr(i,2); %#ok<AGROW>
+        Hindex_upper = Hindex_upper + 1;
+     end
+   end
+
+   for q = 1 : num_targets
+      if VdV_arr(q,1) < low_fit_edge_lower
+        VdV_arr_lower(Vindex_lower,1) = VdV_arr(q,1); %#ok<AGROW>
+        VdV_arr_lower(Vindex_lower,2) = VdV_arr(q,2); %#ok<AGROW>
+        Vindex_lower = Vindex_lower + 1;
+      elseif VdV_arr(q,1) > low_fit_edge_upper
+        VdV_arr_upper(Vindex_upper,1) = VdV_arr(q,1); %#ok<AGROW>
+        VdV_arr_upper(Vindex_upper,2) = VdV_arr(q,2); %#ok<AGROW>
+        Vindex_upper = Vindex_upper + 1;
+      end
+   end
+
+   % Polynomial fits for H:
+
+   warning off  %#ok<WNOFF>
+   p_whole_H = polyfit(HdH_arr(:,1), HdH_arr(:,2), Polyfit_order);
+   warning on   %#ok<WNON>
+
+   second_p_whole_H = polyfit(HdH_arr(:,1), HdH_arr(:,2), low_order_whole);
+   p_upper_H = polyfit(HdH_arr_upper(:,1), HdH_arr_upper(:,2), low_order_ends);
+   p_lower_H = polyfit(HdH_arr_lower(:,1), HdH_arr_lower(:,2), low_order_ends);
+
+   % Polynomial fits for V:
+
+   warning off  %#ok<WNOFF>
+   p_whole_V = polyfit(VdV_arr(:,1), VdV_arr(:,2), Polyfit_order);
+   warning on   %#ok<WNON>
+
+   second_p_whole_V = polyfit(VdV_arr(:,1), VdV_arr(:,2), low_order_whole);
+   p_upper_V = polyfit(VdV_arr_upper(:,1), VdV_arr_upper(:,2), low_order_ends);
+   p_lower_V = polyfit(VdV_arr_lower(:,1), VdV_arr_lower(:,2), low_order_ends);
+
+   % Compose piecewise fits:
+
+   fit_dH = zeros(1, Hnum_angles);
+   for ii = 1 : Hnum_angles
+     if cycle <= cycle_threshold
+        if Hangle_mechdegrees(ii) <= buttpoint_lower
+           fit_dH(ii) = polyval(p_lower_H, Hangle_mechdegrees(ii));
+        elseif (Hangle_mechdegrees(ii) > buttpoint_lower) && (Hangle_mechdegrees(ii) <= buttpoint_upper)
+           fit_dH(ii) = polyval(p_whole_H, Hangle_mechdegrees(ii));
+        else
+           fit_dH(ii) = polyval(p_upper_H, Hangle_mechdegrees(ii));
+        end
+     else
+        fit_dH(ii) = polyval(second_p_whole_H, Hangle_mechdegrees(ii));
+     end
+   end
+
+   fit_dV = zeros(1, Vnum_angles);
+   for kk = 1 : Vnum_angles
+     if cycle <= cycle_threshold
+        if Vangle_mechdegrees(kk) <= buttpoint_lower
+          fit_dV(kk) = polyval(p_lower_V, Vangle_mechdegrees(kk));
+        elseif (Vangle_mechdegrees(kk) > buttpoint_lower) && (Vangle_mechdegrees(kk) <= buttpoint_upper)
+          fit_dV(kk) = polyval(p_whole_V, Vangle_mechdegrees(kk));
+        else
+          fit_dV(kk) = polyval(p_upper_V, Vangle_mechdegrees(kk));
+        end
+     else
+       fit_dV(kk) = polyval(second_p_whole_V, Vangle_mechdegrees(kk));
+     end
+   end
+
 end
 

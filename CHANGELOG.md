@@ -35,6 +35,44 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - #6: Convergence testing verified 3 iterations sufficient for 1 DAC threshold at +/-0.010 rad parameter deviation
 - #8, #9: Parameter recovery tests passing for ark calibration method
 
+### [0.2.0] - 2026-02-23
+
+### Added
+
+- `+functional/local_smooth_fit.m` - 1D LOWESS/LOESS wrapper using `smooth()` for local regression fitting with duplicate x-value handling and pchip interpolation to evaluation grids
+- `+functional/loess_2d_fit.m` - 2D LOESS surface fit wrapper using `fit()` with `'loess'` fittype for cross-axis residual capture
+- `+functional/register_lsq.m` - Least-squares registration solver using `lsqcurvefit` (Levenberg-Marquardt) with optional fitting lookup table correction
+- `run_16567.m` - Single-run calibration + registration check script for projector 16567
+- `run_16567_sweep.m` - Side-by-side comparison sweep of all three fitting methods
+- `run_register_test.m` - Registration method comparison (register vs register_lsq with various finite difference settings)
+- `LOESS/` - Drop-in replacement folder with all modified/new files for easy deployment
+- `LOESS_2D/` - Reports documenting 2D LOESS experiments and fitting method comparison results
+
+### Changed
+
+- `iter_lin.m` - Selectable fitting methods via `fit_method` variable at top of file:
+  - `'piecewise'` — Original 3-region polynomial (15 cycles, base MATLAB only)
+  - `'loess1d'` — 1D LOESS with 2-phase span schedule (20 cycles)
+  - `'loess1d2d'` — 1D LOESS + post-loop 2D LOESS surface fit (20 cycles, default)
+  - Original piecewise code extracted into `piecewise_fit()` local function
+  - Post-loop 2D refinement captures cross-axis (H x V) residual structure
+  - Optional 10th argument `smooth_opts` struct for programmatic control
+- `lin_check.m` - `num_cycles` changed from 15 to 20 for 2-phase LOESS span schedule
+- `+functional/calibrate_joint.m` - `functional_solve_projection_mex` changed to `functional.solve_projection` (pure MATLAB fallback; revert if MEX DLL available)
+- `+functional/calc_rays.m` - Mirror-galvo axis coupling: tilts X mirror rest normal by delta rotation between nominal and actual X galvo axis; improved cubic coefficient guard for all-zeros and NaN cases
+
+### Performance (Projector 16567, arkslope 7 params)
+
+| Method | Center RMS | Center Max | Left RMS | Right RMS | Avg L/R |
+|---|---|---|---|---|---|
+| piecewise (15 cyc) | 0.00348 | 0.00993 | 0.01011 | 0.01059 | 0.01035 |
+| loess1d (20 cyc) | 0.00302 (-13%) | 0.00825 (-17%) | 0.01008 | 0.01051 | 0.01030 |
+| loess1d2d (20 cyc) | **0.00209 (-40%)** | **0.00726 (-27%)** | 0.01002 | 0.01091 | 0.01046 |
+
+All values in inches. Left/right are validation positions not used during calibration.
+
+**New dependency:** Curve Fitting Toolbox (for `smooth()` and `fit()`). Only required for `'loess1d'` and `'loess1d2d'` methods; `'piecewise'` uses base MATLAB only.
+
 ### [0.1.5] - 2025-12-09
 
 ### Added
