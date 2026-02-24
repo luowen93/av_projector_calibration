@@ -1,4 +1,4 @@
-function [params_out, R_out, T_out, mean_error] = calibrate_joint(params_vec, cal_type, dacs, world_pts)
+function [params_out, R_out, T_out, mean_error, flag] = calibrate_joint(params_vec, cal_type, dacs, world_pts)
 % CALIBRATE_JOINT - Joint optimization of parameters and R/T transforms
 %
 % This function simultaneously optimizes projector intrinsic parameters
@@ -11,7 +11,8 @@ function [params_out, R_out, T_out, mean_error] = calibrate_joint(params_vec, ca
 %
 % Inputs:
 %   params_vec - 41-element parameter vector
-%   cal_type   - Calibration type: 'ark', 'arkdir', 'slopegalvo'
+%   cal_type   - Calibration type: 'ark', 'arkdir', 'slopegalvo',
+%                'arkslope', 'arkdirslope'
 %   dacs       - Cell array of Nx2 DAC measurements per dataset
 %   world_pts  - Cell array of Nx3 world points per dataset (inches, arbitrary frame)
 %
@@ -20,6 +21,23 @@ function [params_out, R_out, T_out, mean_error] = calibrate_joint(params_vec, ca
 %   R_out      - Cell array of 3x3 rotation matrices (one per dataset)
 %   T_out      - Cell array of 3x1 translation vectors (one per dataset)
 %   mean_error - Final mean DAC error (Euclidean distance)
+%   flag       - Struct with .value (0=success, 1=error) and .desc
+
+% Initialize flag and default outputs
+flag.value = 0;
+flag.desc = "Successful joint calibration.";
+params_out = params_vec;
+R_out = {};
+T_out = {};
+mean_error = [];
+
+% Validate cal_type
+valid_types = {'ark', 'arkdir', 'slopegalvo', 'arkslope', 'arkdirslope'};
+if ~ismember(lower(cal_type), valid_types)
+    flag.value = 1;
+    flag.desc = sprintf('Unknown calibration type: %s', cal_type);
+    return
+end
 
 % Setup optimizer
 options = optimoptions('lsqcurvefit', ...
@@ -36,65 +54,52 @@ options = optimoptions('lsqcurvefit', ...
 n_sets = length(dacs);
 errorthres = 1e-6;  % Registration convergence threshold
 
-% Concatenate all measured DACs (target ydata for lsqcurvefit)
-
-% all_dacs = [];
-% for i = 1:n_sets
-%     all_dacs = [all_dacs; dacs{i}];
-% end
-
-% *********************************************************************
-% Modified by A.S. on 2/11/26 to provide proper pre-allocation:
-
-% preallocate:
-sz = zeros(n_sets,1);
-
-for k =  1:n_sets
-    sz(k) = size(dacs{k},1);
+% Concatenate all measured DACs (preallocated for MEX)
+total_pts = 0;
+for i = 1:n_sets
+    total_pts = total_pts + size(dacs{i}, 1);
 end
-full_sz = sum(sz);
-
-% preallocate:
-all_dacs = zeros(full_sz,2);
-idx_start = zeros(n_sets,1);
-idx_fin  = zeros(n_sets,1);
-
-for i = 1 : n_sets
-    if i == 1
-        idx_start(1) = 1;
-        idx_fin(1) = sz(1);
-        all_dacs(1:sz(1),:) = dacs{1};
-    else
-        idx_start(i) = idx_fin(i-1)+1;
-        idx_fin(i) = idx_start(i) + sz(i) - 1;
-        all_dacs(idx_start(i):idx_fin(i),:) = dacs{i};
-    end
-    
+all_dacs = zeros(total_pts, 2);
+idx = 1;
+for i = 1:n_sets
+    n_i = size(dacs{i}, 1);
+    all_dacs(idx:idx+n_i-1, :) = dacs{i};
+    idx = idx + n_i;
 end
-
-% *********************************************************************
 
 % Dummy xdata - required by lsqcurvefit but not used by cost function
-xdata_dummy = zeros(size(all_dacs, 1), 1);
+xdata_dummy = zeros(total_pts, 1);
 
 % Step 1: Get good initial transforms using registration
 R_init = cell(1, n_sets);
 T_init = cell(1, n_sets);
 for i = 1:n_sets
-    [R_init{i}, T_init{i}, reg_error, ~] = functional.register(...
-        dacs{i}, world_pts{i}, params_vec, errorthres); %#ok<ASGLU>
+    [R_init{i}, T_init{i}, reg_error, ~, reg_flag] = functional.register(...
+        dacs{i}, world_pts{i}, params_vec, errorthres);
 
-    % fprintf('Initial registration Dataset %d: R deviation = %.6f, T magnitude = %.6f, reg_error = %.3e\n', ...
-    %     i, norm(R_init{i} - eye(3), 'fro'), norm(T_init{i}), reg_error);
+    if reg_flag.value ~= 0
+        flag.value = 1;
+        flag.desc = sprintf('Initial registration failed for dataset %d: %s', i, reg_flag.desc);
+        return
+    end
+
+    fprintf('Initial registration Dataset %d: R deviation = %.6f, T magnitude = %.6f, reg_error = %.3e\n', ...
+        i, norm(R_init{i} - eye(3), 'fro'), norm(T_init{i}), reg_error);
 end
 
 % Step 2: Convert to joint variable format
 x0 = extract_joint_vars_with_registration(params_vec, cal_type, R_init, T_init);
 
 % Step 3: Joint optimization
-[x_opt, ~] = lsqcurvefit(...
+[x_opt, ~, ~, exitflag] = lsqcurvefit(...
     @(x, xdata) joint_cost_function(x, params_vec, cal_type, world_pts, n_sets, xdata), ...
     x0, xdata_dummy, all_dacs, [], [], options);
+
+if exitflag <= 0
+    flag.value = 1;
+    flag.desc = sprintf('lsqcurvefit did not converge (exitflag=%d).', exitflag);
+    return
+end
 
 % Step 4: Extract final results
 [params_out, R_out, T_out] = update_joint_vars(x_opt, params_vec, cal_type, n_sets);
@@ -105,13 +110,13 @@ errors = all_dacs - model_dacs;
 mean_error = mean(sqrt(sum(errors.^2, 2)));
 
 % Log final transform deviations
-% fprintf('Joint optimization complete:\n');
-% for i = 1:n_sets
-%     fprintf('  Dataset %d: R deviation = %.6f, T magnitude = %.6f\n', ...
-%         i, norm(R_out{i} - eye(3), 'fro'), norm(T_out{i}));
-% end
-% fprintf('  Mean DAC error = %.6f\n', mean_error);
-end % function
+fprintf('Joint optimization complete:\n');
+for i = 1:n_sets
+    fprintf('  Dataset %d: R deviation = %.6f, T magnitude = %.6f\n', ...
+        i, norm(R_out{i} - eye(3), 'fro'), norm(T_out{i}));
+end
+fprintf('  Mean DAC error = %.6f\n', mean_error);
+end
 
 %% Helper functions
 
@@ -193,17 +198,15 @@ function x0 = extract_joint_vars_with_registration(params_vec, cal_type, R_init,
 % Extract parameter variables
 param_vars = extract_opt_vars(params_vec, cal_type);
 
-% Convert R/T initialization to optimization variables
-rt_vars = [];
-for i = 1:length(R_init)
-    % Translation vector (3 elements)
+% Convert R/T initialization to optimization variables (preallocated)
+n_rt = length(R_init);
+rt_vars = zeros(7 * n_rt, 1);
+for i = 1:n_rt
     T_i = T_init{i};
-
-    % Convert rotation matrix to quaternion (4 elements)
     q_i = quat.rotation_to_q(R_init{i});
-
-    % Append to rt_vars: [T(3x1); q(4x1)]
-    rt_vars = [rt_vars; T_i(:); q_i(:)];
+    idx_start = (i-1) * 7 + 1;
+    rt_vars(idx_start:idx_start+2) = T_i(:);
+    rt_vars(idx_start+3:idx_start+6) = q_i(:);
 end
 
 x0 = [param_vars(:); rt_vars];
@@ -238,7 +241,7 @@ for i = 1:n_sets
     % Convert quaternion to rotation matrix
     R_out{i} = quat.Rq(q_normalized);
 end
-end % function
+end
 
 function model_dacs = joint_cost_function(x, params_vec, cal_type, world_pts, n_sets, ~)
 % JOINT_COST_FUNCTION - Cost function for joint parameter and R/T optimization
@@ -246,53 +249,21 @@ function model_dacs = joint_cost_function(x, params_vec, cal_type, world_pts, n_
 % Unpack all variables from joint vector
 [params_temp, R_temp, T_temp] = update_joint_vars(x, params_vec, cal_type, n_sets);
 
-% Compute model DACs using current parameters and transforms
-
-% model_dacs = [];
-% for i = 1:n_sets
-%     % Apply current R/T transform to get points in projector (AGS) frame
-%     xi_ags = (R_temp{i} * world_pts{i}' + T_temp{i})';
-% 
-%     % Compute model DACs with current parameters
-%     [dacs_i, ~] = functional.solve_projection(params_temp, xi_ags, 4);
-%     model_dacs = [model_dacs; dacs_i];
-% 
-% end
-
-% *********************************************************************
-% Modified by A.S. on 2/11/26 to provide proper pre-allocation:
-
-% preallocate:
-sz1 = zeros(n_sets,1);
-
-for k =  1:n_sets
-    sz1(k) = size(world_pts{k},1);
+% Compute total points for preallocation
+total_pts = 0;
+for i = 1:n_sets
+    total_pts = total_pts + size(world_pts{i}, 1);
 end
-full_sz1 = sum(sz1);
-
-% preallocate:
-model_dacs = zeros(full_sz1,2);
-idx1_start = zeros(n_sets,1);
-idx1_fin  = zeros(n_sets,1);
-
+model_dacs = zeros(total_pts, 2);
+idx = 1;
 for i = 1:n_sets
     % Apply current R/T transform to get points in projector (AGS) frame
     xi_ags = (R_temp{i} * world_pts{i}' + T_temp{i})';
-   
+
     % Compute model DACs with current parameters
-    [dacs_i, ~] = functional.solve_projection(params_temp, xi_ags, 4, false);
-
-     if i == 1
-        idx1_start(1) = 1;
-        idx1_fin(1) = sz1(1);
-        model_dacs(1:sz1(1),:) = dacs_i;  
-     else
-        idx1_start(i) = idx1_fin(i-1)+1;
-        idx1_fin(i) = idx1_start(i) + sz1(i) - 1;
-        model_dacs(idx1_start(i):idx1_fin(i),:) =  dacs_i;
-     end
+    [dacs_i, ~] = functional.solve_projection(params_temp, xi_ags, 4);
+    n_i = size(world_pts{i}, 1);
+    model_dacs(idx:idx+n_i-1, :) = dacs_i;
+    idx = idx + n_i;
 end
-
-% *********************************************************************
-
-end % function
+end

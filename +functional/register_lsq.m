@@ -35,61 +35,50 @@ mean_error = [];
 
 % Step 2: Parse varargin
 fit_data = [];
-lsq_options = [];
 for k = 1:2:length(varargin)
     if strcmpi(varargin{k}, 'FitData')
         fit_data = varargin{k+1};
-    elseif strcmpi(varargin{k}, 'Options')
-        lsq_options = varargin{k+1};
     end
 end
 use_fit = ~isempty(fit_data);
 
-% Step 3: Pre-correct measured DACs using lookup tables (subtract correction)
-if use_fit
-    dacs_corrected = [dacs(:,1) - interp2(fit_data.meshgrid_x, fit_data.meshgrid_y, ...
-                          fit_data.lookup_x, dacs(:,1), dacs(:,2), 'linear'), ...
-                      dacs(:,2) - interp2(fit_data.meshgrid_x, fit_data.meshgrid_y, ...
-                          fit_data.lookup_y, dacs(:,1), dacs(:,2), 'linear')];
-else
-    dacs_corrected = dacs;
+% Step 3: Initialize R0, T0 via register()
+[R0, T0, ~, ~, reg_flag] = functional.register(dacs, world_pts, params_vec, errorthres);
+if reg_flag.value ~= 0
+    flag.value = 1;
+    flag.desc = sprintf('Initial registration failed: %s', reg_flag.desc);
+    return
 end
-
-% Step 4: Initialize R0, T0 via register() using corrected DACs
-[R0, T0, ~, ~] = functional.register(dacs_corrected, world_pts, params_vec, errorthres);
 q0 = quat.rotation_to_q(R0);
 x0 = [T0(:); q0(:)];  % 7 elements: T(3) + q(4)
 
-% Step 5: Setup lsqcurvefit
-N = size(dacs_corrected, 1);
-if isempty(lsq_options)
-    lsq_options = optimoptions('lsqcurvefit', ...
-        'Algorithm', 'levenberg-marquardt', ...
-        'MaxFunctionEvaluations', 100000, ...
-        'FunctionTolerance', 1e-14, ...
-        'StepTolerance', 1e-14, ...
-        'OptimalityTolerance', 1e-10, ...
-        'FiniteDifferenceStepSize', 1e-4, ...
-        'FiniteDifferenceType', 'central', ...
-        'MaxIterations', 2000, ...
-        'Display', 'off');
-end
+% Step 4: Setup lsqcurvefit
+N = size(dacs, 1);
+options = optimoptions('lsqcurvefit', ...
+    'Algorithm', 'levenberg-marquardt', ...
+    'MaxFunctionEvaluations', 100000, ...
+    'FunctionTolerance', 1e-14, ...
+    'StepTolerance', 1e-14, ...
+    'OptimalityTolerance', 1e-10, ...
+    'FiniteDifferenceStepSize', 1e-4, ...
+    'FiniteDifferenceType', 'central', ...
+    'MaxIterations', 2000, ...
+    'Display', 'off');
 
-xdata_dummy = zeros(N, 2);
+xdata_dummy = zeros(N, 1);
 
-% Step 6: Run lsqcurvefit — target is corrected DACs, cost function
-% returns raw model DACs (no lookup in gradient path)
+% Step 5: Run lsqcurvefit
 [x_opt, ~] = lsqcurvefit( ...
-    @(x, xdata) reg_cost_function(x, params_vec, world_pts, xdata), ...
-    x0, xdata_dummy, dacs_corrected, [], [], lsq_options);
+    @(x, xdata) reg_cost_function(x, params_vec, world_pts, fit_data, use_fit, xdata), ...
+    x0, xdata_dummy, dacs, [], [], options);
 
-% Step 7: Unpack results
+% Step 6: Unpack results
 T = x_opt(1:3);
 q = x_opt(4:7);
 q = q / norm(q);
 R = quat.Rq(q);
 
-% Step 8: Compute mean_error against corrected DACs
+% Step 7: Compute mean_error with solve_projection flag check
 xi_ags = (R * world_pts' + T)';
 [model_dacs, sp_flag] = functional.solve_projection(params_vec, xi_ags, 4, false);
 if sp_flag.value == 1
@@ -101,14 +90,26 @@ if sp_flag.value == 1
     return
 end
 
-errors = dacs_corrected - model_dacs;
+% Apply fitting correction for final error (if provided)
+if use_fit
+    H_raw = model_dacs(:,1);
+    V_raw = model_dacs(:,2);
+    H_corr = H_raw + interp2(fit_data.meshgrid_x, fit_data.meshgrid_y, ...
+                fit_data.lookup_x, H_raw, V_raw, 'linear');
+    V_corr = V_raw + interp2(fit_data.meshgrid_x, fit_data.meshgrid_y, ...
+                fit_data.lookup_y, H_raw, V_raw, 'linear');
+    model_dacs(:,1) = H_corr;
+    model_dacs(:,2) = V_corr;
+end
+
+errors = dacs - model_dacs;
 mean_error = mean(sqrt(sum(errors.^2, 2)));
 
 end
 
 %% Cost function (local)
 
-function model_dacs = reg_cost_function(x, params_vec, world_pts, ~)
+function model_dacs = reg_cost_function(x, params_vec, world_pts, fit_data, use_fit, ~)
 
 % Unpack x
 T = x(1:3);
@@ -127,6 +128,20 @@ if sp_flag.value == 1
     N = size(world_pts, 1);
     model_dacs = NaN(N, 2);
     return
+end
+
+% Apply fitting correction (if provided)
+if use_fit
+    H_raw = model_dacs(:,1);
+    V_raw = model_dacs(:,2);
+
+    H_corr = H_raw + interp2(fit_data.meshgrid_x, fit_data.meshgrid_y, ...
+                fit_data.lookup_x, H_raw, V_raw, 'linear');
+    V_corr = V_raw + interp2(fit_data.meshgrid_x, fit_data.meshgrid_y, ...
+                fit_data.lookup_y, H_raw, V_raw, 'linear');
+
+    model_dacs(:,1) = H_corr;
+    model_dacs(:,2) = V_corr;
 end
 
 end

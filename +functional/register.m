@@ -1,6 +1,29 @@
-function [R, t,rmserror, mag_error] = register(dacs,points,params_vec,errorthres,varargin)
+function [R, t, rmserror, mag_error, flag] = register(dacs, points, params_vec, errorthres, varargin)
+% REGISTER - Iterative registration to find R,T between world and AGS frames
+%
+% Inputs:
+%   dacs       - Nx2 measured DAC values [H, V]
+%   points     - Nx3 world coordinates (inches)
+%   params_vec - 41-element projector parameter vector
+%   errorthres - Convergence threshold for mean error
+%   varargin   - Optional: R0, t0 initial estimates (nargin == 6)
+%
+% Outputs:
+%   R          - 3x3 rotation matrix
+%   t          - 3x1 translation vector
+%   rmserror   - RMS error of final estimate
+%   mag_error  - Magnitude error of final estimate
+%   flag       - Struct with .value (0=success, 1=error) and .desc
 
-% This is a functional version of av.refine_transform.
+% Initialize flag and default outputs
+flag.value = 0;
+flag.desc = "Successful registration.";
+R = [];
+t = [];
+rmserror = [];
+mag_error = [];
+
+max_iters = 500;
 
 % Convert the parameter vector to a struct for use in other functional calls
 proj_params.inputRay = params_vec(1:5);
@@ -49,19 +72,35 @@ rmserror = norm(utils.rms(X_new-X_model));
 mag_error = norm(X_new-X_model);
 
 % Iteration
-while( error > errorthres)
-    
+iter_count = 0;
+while error > errorthres
+    iter_count = iter_count + 1;
+    if iter_count > max_iters
+        flag.value = 1;
+        flag.desc = sprintf('Registration did not converge within %d iterations (error=%.3e, threshold=%.3e).', ...
+            max_iters, error, errorthres);
+        break
+    end
+
     % New estimate
     X_new = (Ri*points'+Ti)'; % Get the new set of points in AGS
-    
+
     X_model = functional.project_close_points(proj_params, dacs, X_new, 0);
-    
+
     [Ri,Ti] = utils.solve_transform(points,X_model);
-    
+
     % Measure of convergence in terms of the mean error
     error = norm(mean(X_new-X_model));
     rmserror = norm(utils.rms(X_new-X_model));
     mag_error = norm(X_new-X_model);
+end
+
+if flag.value ~= 0
+    R = [];
+    t = [];
+    rmserror = [];
+    mag_error = [];
+    return
 end
 
 R = Ri;
