@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Unreleased
 
+### Removed
+
+- `+av/` - Object-oriented projector class package (AvProjector, est_optical_angles, pnp_solve, project_close_points, refine_transform). Superseded by `+functional/` package.
+- `legacy/` - Historical standalone MATLAB/Python reference implementations (projector.m, quaternion helpers, transform solvers). All functionality ported to `+functional/` and `+quat/` packages.
+- `compare_implementations.m`, `compare_prediction.m` - OOP vs functional comparison scripts, no longer needed
+- `example.m`, `example_calibrate_previous.m` - OOP-dependent example scripts
+- 6 OOP-dependent tests: `test_ark_solver.m`, `test_transform_consistency.m`, `test_roundtrip_error.m`, `test_perturbation_sensitivity.m`, `test_initial_guess_comparison.m`, `test_newton_convergence.m`
+
 ### Added
 
 - `data/16567/` - Short throw projector scan data (center, left, right) with new solver outputs
@@ -42,12 +50,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `+functional/est_optical_angles.m` - optical angle estimation for self-contained functional package
 - `+functional/load_fit_data.m` - utility to load fitting lookup-table text files into a struct for `register_lsq`
 - `+functional/register_lsq_scale.m` - least-squares registration with optional joint solve of galvo scale parameters (XGalvoRadiansPerCount, YGalvoRadiansPerCount)
-- `est_optical_angles` integrated into `AvProjector` class as static method
 - `example_calibrate.m` - calibration workflow example
-- Test suite: `test_ark_solver.m`, `test_ark_solver_functional.m`, `test_convergence.m`, `test_perturbation_sensitivity.m`, `test_newton_convergence.m`, `test_roundtrip_error.m`, `test_initial_guess_comparison.m`
+- Test suite: `test_ark_solver_functional.m`, `test_convergence.m`
 - `tests/convergence.html` - convergence analysis report
 - `run_all_diagnostics.m` - runs full test suite
-- `legacy/` folder with reference Python (`av_projector.py`) and MATLAB code
 - `data/13004/` projector scan data
 - Documentation: `instructions.md`, `instructions_functional_calibrate.md`, `instructions_solver_test.md`
 
@@ -58,7 +64,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `+functional/register.m` - added `flag` output, 500-iteration convergence guard, proper docstring
 - `+functional/register_lsq.m` - fitting correction moved from input-side (pre-correcting measured DACs) to output-side (correcting model-predicted DACs inside cost function), register flag propagation, removed `'Options'` varargin
 - `+functional/solve_projection.m` - `av.est_optical_angles` replaced with `functional.est_optical_angles` (package self-contained), improved convergence error message includes `norm(dx)` value
-- `+av/AvProjector.calc_dacs` uses integrated static method `av.AvProjector.est_optical_angles`
 - `tests/test_ark_solver_functional.m` - updated to use joint optimization with 'ark' calibration type, now tests all 5 ark parameters (LIR theta, phi, Y, Z; XGalvo phi) with non-identity coordinate transforms
 
 ### Fixed
