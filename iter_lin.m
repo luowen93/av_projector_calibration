@@ -513,10 +513,6 @@ if strcmp(fit_method, 'loess1d2d') && loess2d_span > 0
     lookup_x = lookup_x + surface_dH_mech * 32767/15;
     lookup_y = lookup_y + surface_dV_mech * 32767/15;
 
-    % Update final calibration variables:
-    params_final = params_2d;
-    T = [rot_matrix; offset_vector'];
-
     fprintf('2D LOESS refinement complete.\n');
 
 else
@@ -527,22 +523,65 @@ end
 
 %% =========================================================
 
-% Composing return struct from the last iteration results:
+% Applying the final fitting lookup and run Calibration Solver one last time:
+
+Hsteer_final = Hangles_ls - interp2(meshgrid_x, meshgrid_y, ...
+                        lookup_x, Hangles_ls, Vangles_ls, 'linear');
+Vsteer_final = Vangles_ls - interp2(meshgrid_x, meshgrid_y, ...
+                        lookup_y, Hangles_ls, Vangles_ls, 'linear');
+
+% Re-calibrate and project to get finally computed DACs:
+[params_final, R_final, T_final, ~] = functional.calibrate_joint(...
+        init_modelparams_vec, cal_type, {[Hsteer_final Vsteer_final]}, {xyz_t});
+
+rot_matrix_final = R_final{1};
+offset_vector_final = T_final{1};
+xyz_p_final = (offset_vector_final + rot_matrix_final * xyz_t')';
+
+T_final_mat = [rot_matrix_final; offset_vector_final'];
+
+dacs_final_struct = points2dacs_new(params_final, xyz_p_final);
+
+if dacs_final_struct.status ~= 0
+    return_struct.OKflag = 0;
+    return_struct.error_str = dacs_final_struct.error_str;
+    fprintf('\nDATA ERROR: %s\n\n', return_struct.error_str);
+    return
+end
+
+Hcomp_ls_final = dacs_final_struct.dacs(:,1);
+Vcomp_ls_final = dacs_final_struct.dacs(:,2);
+
+% convert to mechanical degrees:
+Hcomp_final_mech = Hcomp_ls_final*15/32767;
+Vcomp_final_mech = Vcomp_ls_final*15/32767;
+
+Hsteer_final_mech = Hsteer_final*15/32767;
+Vsteer_final_mech = Vsteer_final*15/32767;
+
+% convert to optical radians:
+Hcomp_final = Hcomp_final_mech(:)*2*pi/180;
+Vcomp_final = Vcomp_final_mech(:)*2*pi/180;
+
+Hmeas_final = Hsteer_final_mech(:)*2*pi/180;
+Vmeas_final = Vsteer_final_mech(:)*2*pi/180;
+
+% Composing return struct from the final calibration results:
 
 return_struct.lookup_x = lookup_x;
 return_struct.lookup_y = lookup_y;
 
-return_struct.Hcomp = Hcomp;
-return_struct.Vcomp = Vcomp;
-return_struct.Hmeas = Hmeas;
-return_struct.Vmeas = Vmeas;
+return_struct.Hcomp = Hcomp_final;
+return_struct.Vcomp = Vcomp_final;
+return_struct.Hmeas = Hmeas_final;
+return_struct.Vmeas = Vmeas_final;
 
 return_struct.xyz_t = xyz_t;
-return_struct.xyz_p = xyz_p;
+return_struct.xyz_p = xyz_p_final;
 
-return_struct.final_transform = T;
-return_struct.rot_matrix = rot_matrix;
-return_struct.offset_vector = offset_vector;
+return_struct.final_transform = T_final_mat;
+return_struct.rot_matrix = rot_matrix_final;
+return_struct.offset_vector = offset_vector_final;
 
 return_struct.final_modelparams_vec = params_final;
 

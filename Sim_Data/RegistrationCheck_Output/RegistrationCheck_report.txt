@@ -6,9 +6,9 @@ REGISTRATION CHECK
 
 ********************************************
 
-CASE NAME = SV_CLR_arkdirslope_16567_RIGHT
+CASE NAME = NewSolver_RIGHT
 
-Processed on: 16-Feb-2026 15:55:15
+Processed on: 24-Feb-2026 18:02:45
 
 Input targets angles are in dac units
 
@@ -17,19 +17,19 @@ Using dacs fitting interpolation/non-linearity correction!
 Projector Type used in Ideal Model for discrepancy calculation - Long Throw
 
 *********
-Emulator Note String: SV-CLR-arkdirslope_16567 right scan
+Emulator Note String: new_solver right scan 16567 (corrected YGalvo PtY)
 
-Entered Registration Check Note: SV_CLR_arkdirslope_16567_RIGHT batch run
+Entered Registration Check Note: NewSolver_RIGHT batch run
 
 ***************************************************************
 
 Calculated Transformation:
-+0.8988672878   -0.0084079814   -0.4381402798  
-+0.0033404517   +0.9999183353   -0.0123354831  
-+0.4382082157   +0.0096243758   +0.8988219685  
--7.5062867999   +0.1218235167   -141.4709172066
++0.8989467028   -0.0083729089   -0.4379779902  
++0.0029649369   +0.9999107105   -0.0130299722  
++0.4380479822   +0.0104146735   +0.8988912614  
+-7.8657017066   +0.2191513967   -141.5929664356
 
-rms error = 0.008549
+rms error = 0.004818
 
 Initial Transform :
 +1.0000000000   +0.0000000000   +0.0000000000  
@@ -41,13 +41,13 @@ Initial Transform :
 
 LINEAR DISCREPANCY STATISTICS (inches):
 
-Max X discrepancy of +0.01925 inches occurred at target with label # 288
-Max Y discrepancy of -0.02057 inches occurred at target with label # 226
-Max Total discrepancy of 0.02359 inches occurred at target with label # 288
+Max X discrepancy of +0.01582 inches occurred at target with label # 283
+Max Y discrepancy of -0.01025 inches occurred at target with label # 176
+Max Total discrepancy of 0.01658 inches occurred at target with label # 52
 
-RMS of X discrepancies is 0.00498 inches
-RMS of Y discrepancies is 0.00745 inches
+RMS of X discrepancies is 0.00407 inches
+RMS of Y discrepancies is 0.00342 inches
 
-RMS of Total Discrepancies is 0.00896 inches
+RMS of Total Discrepancies is 0.00531 inches
 
 *****************************************************************

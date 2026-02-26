@@ -3,7 +3,7 @@
 % Results saved to Proj_Sim_Result/Data_16567/{left,right}/
 
 proj_root = 'C:/Users/owen_/Documents/aligned-vision/av_projector_matlab';
-ps_root = 'C:/Users/owen_/Downloads/ProjectionSimulation_Dec_25/ProjectionSimulation_Dec_25';
+ps_root = fileparts(fileparts(mfilename('fullpath')));
 cd(ps_root);
 
 data_dir = fullfile(proj_root, 'data', '16567');

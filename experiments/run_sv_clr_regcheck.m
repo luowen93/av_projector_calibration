@@ -3,7 +3,7 @@
 % RegistrationCheck_Input, then runs registration_check('SV_CLR_16567').
 
 proj_root = 'C:/Users/owen_/Documents/aligned-vision/av_projector_matlab';
-ps_root = 'C:/Users/owen_/Downloads/ProjectionSimulation_Dec_25/ProjectionSimulation_Dec_25';
+ps_root = fileparts(fileparts(mfilename('fullpath')));
 cd(ps_root);
 
 input_dir = fullfile(ps_root, 'Sim_Data', 'RegistrationCheck_Input');

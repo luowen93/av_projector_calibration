@@ -9,6 +9,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `data/16567/` - Short throw projector scan data (center, left, right) with new solver outputs
+- `data/13016LVC/` - Long throw (LVC) projector scan data (center, left, right)
+- `data/reorganized/` - Multi-projector benchmark dataset (13004, 13009, 13010, 130120, 13016, 13023, 13041, 13059, 13066, 13076) with LASER/VISION/BOEING scan variants and nominal parameter files
+- `data/default_params/shortthrow_nominals.txt` - Short throw nominal parameters
+- `experiments/` - All benchmark, sweep, and registration check scripts moved from root
+- `experiments/run_benchmark.m` - Multi-projector benchmark across all reorganized data (arkdirslope, loess1d2d)
+- `experiments/run_16567_benchmark.m` - 16567 benchmark with standard vs scale-adjusted registration comparison
+- `experiments/run_13016LVC.m` - 13016LVC long throw calibration
+- `experiments/run_loess_span_sweep.m` - LOESS span parameter sweep
+- `experiments/test_ygalvo_fix.m` - YGalvo PtY data entry error A/B test
+- `mex.md` - Documentation on MEX binary consistency with calc_rays mirror-galvo coupling
+
+### Changed
+
+- `iter_lin.m` - Added final calibration step after 2D LOESS refinement: re-applies lookup tables and runs calibrate_joint one last time so returned params/R/T are consistent with fully-updated lookups (matches colleague's implementation)
+- Experiment scripts now use portable `fileparts(fileparts(mfilename('fullpath')))` instead of hardcoded paths
+
+### Removed
+
+- `LOESS/` - Archived snapshot folder, all code integrated into root
+- `local_smoothing/` - Historical intermediate snapshot, superseded
+- `iterative_linearization/` - Original monolithic snapshot, superseded
+- `LOESS_2D/` - Research documentation, findings implemented in iter_lin.m
+
+### Previously added (carried from Unreleased)
+
 - `run_calibration_comparison.m` - script to compare joint calibration results across different scan views
 - `+functional/calibrate_joint.m` - joint optimization of parameters and R/T transforms simultaneously, solving the compensation artifact problem where R/T absorbs parameter errors in alternating approaches
 - `tests/test_calibrate_joint.m` - comparison test between alternating and joint calibration methods

@@ -2,7 +2,7 @@
 % Results saved to Proj_Sim_Result/{MV-CLR_16567,SV-CLR_16567}/{left,right}/
 
 proj_root = 'C:/Users/owen_/Documents/aligned-vision/av_projector_matlab';
-ps_root = 'C:/Users/owen_/Downloads/ProjectionSimulation_Dec_25/ProjectionSimulation_Dec_25';
+ps_root = fileparts(fileparts(mfilename('fullpath')));
 cd(ps_root);
 
 input_dir = fullfile(ps_root, 'Sim_Data', 'RegistrationCheck_Input');

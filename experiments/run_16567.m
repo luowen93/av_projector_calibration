@@ -4,6 +4,8 @@
 % Outputs results to console and saves report to 16567.md
 
 clear; clc; close all;
+ps_root = fileparts(fileparts(mfilename('fullpath')));
+cd(ps_root);
 
 %% ========================================================================
 %  Configuration

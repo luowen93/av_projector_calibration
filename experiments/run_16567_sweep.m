@@ -3,6 +3,8 @@
 % Runs piecewise (original), loess1d, and loess1d2d side-by-side.
 
 clear; clc; close all;
+ps_root = fileparts(fileparts(mfilename('fullpath')));
+cd(ps_root);
 
 %% Configuration
 data_dir = 'data/16567';
